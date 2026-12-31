@@ -8,12 +8,11 @@ version = "0.1.0"
 description = "Monte Carlo supply chain shock simulator: hit a company's suppliers, lanes and inventory with tariffs, port closures, supplier failures and route cuts, then price out the cheapest response."
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "MIT" }
+license = { text = "BUSL-1.1" }
 authors = [{ name = "Joshua Budd" }]
 keywords = ["supply-chain", "simulation", "monte-carlo", "logistics", "risk", "tariff"]
 classifiers = [
   "Programming Language :: Python :: 3",
-  "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
   "Intended Audience :: Manufacturing",
   "Topic :: Office/Business",

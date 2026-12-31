@@ -373,4 +373,11 @@ export and the command line.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Source available under the [Business Source License 1.1](LICENSE), with Joshua
+Budd as licensor. In plain words:
+
+- Read it, run it, copy it, change it, share it, and use it for evaluation, research or teaching. No permission needed, no fee.
+- Production use, or any commercial use, needs a written license from the licensor. That includes running it inside a company to make decisions, or building a product on top of it.
+- Each version converts to the Apache License 2.0 four years after it is published, so everything here becomes open source on a timer.
+
+For a commercial license, get in touch through the repository.
