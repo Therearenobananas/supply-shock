@@ -237,7 +237,7 @@ window.SSMap = (function () {
         var marker = L.marker([threat.lat, shiftLng(threat.lon)], {
           pane: "routes",
           icon: L.divIcon({
-            className: "ss-threat",
+            className: "ss-threat" + (threat.standing ? " ss-threat-standing" : ""),
             html: '<span class="ss-threat-dot" style="width:' + size + "px;height:" + size +
                   "px;border-color:" + colour + ";background:" + (theme === "dark" ? "#100e0b" : "#fcfbf7") +
                   '"><i style="background:' + colour + '"></i></span>',
@@ -246,14 +246,14 @@ window.SSMap = (function () {
           })
         }).addTo(threatGroup);
         var popup = '<div class="pop-band" style="color:' + colour + '">' +
-          (threat.category ? threat.category + " \u00b7 " : "") + threat.level + "</div>" +
+          (threat.standing ? "STANDING \u00b7 " : "") + (threat.category ? threat.category + " \u00b7 " : "") + threat.level + "</div>" +
           '<div class="pop-title">' + threat.title + "</div>" +
           '<p class="pop-note">' + threat.basis + "</p>" +
           '<p class="pop-fix">' + threat.mitigation + "</p>" +
           '<p class="pop-src">' + threat.source + ", " + threat.date +
           ' &middot; <a href="' + threat.source_url + '" target="_blank" rel="noopener">source</a></p>';
         marker.bindPopup(popup, { className: "ss-popup" + (theme === "dark" ? " ss-popup-dark" : ""), maxWidth: 300 });
-        marker.bindTooltip(threat.kind + " \u00b7 " + threat.level + " \u00b7 " + threat.nearest_site, { className: "ss-tip" + (theme === "dark" ? " ss-tip-dark" : "") });
+        marker.bindTooltip((threat.standing ? "standing \u00b7 " : "") + threat.kind + " \u00b7 " + threat.level + " \u00b7 " + threat.nearest_site, { className: "ss-tip" + (theme === "dark" ? " ss-tip-dark" : "") });
       });
     }
 

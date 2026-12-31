@@ -519,17 +519,20 @@
       const order = { High: 4, Elevated: 3, Moderate: 2, Low: 1 };
       return (order[t.level] || 0) > (order[acc] || 0) ? t.level : acc;
     }, "none");
+    const standing = threats.filter(function (t) { return t.standing; }).length;
+    const liveCount = threats.length - standing;
     const stamp = new Date(threatData.fetched_at);
     when.textContent = stamp.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
     if (!threats.length) {
       count.innerHTML = "<strong>Nothing within range of your lanes.</strong> Checked GDACS disaster alerts, NASA fire detections and news reporting on political and economic threats; the nearest event is outside the radius that matters.";
     } else {
-      count.innerHTML = "<strong>" + threats.length + (threats.length === 1 ? " live event" : " live events") +
+      count.innerHTML = "<strong>" + liveCount + (liveCount === 1 ? " live event" : " live events") +
         "</strong> within range of your lanes. Highest: <strong>" + worst + "</strong>. " +
         "Modelled exposure for the run above is a separate number - the model says what a shock would cost, " +
         "these are what is actually happening near the route this week." +
         (threatData.by_category ? " By category: " + threatData.by_category.environmental + " environmental, " +
-          threatData.by_category.political + " political, " + threatData.by_category.economic + " economic." : "");
+          threatData.by_category.political + " political, " + threatData.by_category.economic + " economic." : "") +
+        (standing ? " A further " + standing + " standing conditions are dashed: they hold between news cycles and are left out of those counts." : "");
     }
     const legend = document.getElementById("live-legend");
     if (legend) {

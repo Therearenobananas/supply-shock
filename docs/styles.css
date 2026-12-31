@@ -226,6 +226,8 @@ button.ghost:hover { border-color: var(--accent); color: var(--accent); }
 /* live threat markers */
 .ss-threat { background: none; border: 0; }
 .ss-threat-dot { display: block; border-radius: 50%; border: 1px solid; position: relative; }
+.ss-threat-standing .ss-threat-dot { border-style: dashed; }
+.ss-threat-standing .ss-threat-dot::after { display: none; }
 .ss-threat-dot i { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px;
   border-radius: 50%; display: block; }
 .ss-threat-dot::after { content: ""; position: absolute; inset: -5px; border-radius: 50%;

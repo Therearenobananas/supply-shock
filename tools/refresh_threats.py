@@ -231,6 +231,41 @@ def firms_threats(sites, key, radius_km=150, box=1.5):
     return clusters
 
 
+def standing_threats(path):
+    """Conditions that are true between news cycles: tariffs, rerouting, canal
+    restrictions. They stay on the map whether or not a story ran today."""
+    if not os.path.exists(path):
+        return []
+    with open(path) as handle:
+        records = json.load(handle).get("threats", [])
+    out = []
+    for rec in records:
+        out.append({
+            "id": rec["id"],
+            "title": rec["title"],
+            "category": rec.get("category", "economic"),
+            "kind": rec.get("kind", ""),
+            "level": rec.get("level", "Elevated"),
+            "alert": "standing",
+            "basis": rec.get("basis", ""),
+            "mitigation": rec.get("mitigation", ""),
+            "source": rec.get("source", ""),
+            "source_url": rec.get("source_url", ""),
+            "date": rec.get("date", ""),
+            "lat": rec.get("lat"),
+            "lon": rec.get("lon"),
+            "place": rec.get("place", ""),
+            "lane": (rec.get("lanes") or [None])[0],
+            "lane_name": rec.get("place", ""),
+            "lane_km": 0,
+            "nearest_site": rec.get("place", ""),
+            "distance_km": 0,
+            "score": 0,
+            "standing": True,
+        })
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--sites", default="docs/sites.json")
@@ -261,10 +296,13 @@ def main():
     except Exception as exc:  # a dead feed must not blank the layer
         problems.append(f"news: {exc}")
 
+    standing = standing_threats(os.path.join(os.path.dirname(os.path.abspath(args.out)), "standing-threats.json"))
+
     for threat in threats:
         threat.setdefault("category", "environmental")
 
     threats.sort(key=lambda t: -t["score"])
+    threats += standing
     payload = {
         "company": config.get("company", ""),
         "fetched_at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
@@ -273,12 +311,13 @@ def main():
              "what": "UN and EU disaster alerts, all hazard types, with alert levels"},
             {"name": "NASA FIRMS", "url": "https://firms.modaps.eosdis.nasa.gov/",
              "what": "satellite fire detections, last 24 hours"},
-            {"name": "Google News", "url": "https://news.google.com/",
-             "what": "political and economic reporting, one feed per threat type, outlet and date on every record"},
+            {"name": "Bing News", "url": "https://www.bing.com/news",
+             "what": "political and economic reporting, one feed per threat type, outlet and date on every record, links straight to the article"},
         ],
         "radius_km": {"site": 600, "lane": 450, "fire": 150},
-        "by_category": {cat: sum(1 for t in threats if t.get("category") == cat)
+        "by_category": {cat: sum(1 for t in threats if t.get("category") == cat and not t.get("standing"))
                         for cat in ("environmental", "political", "economic")},
+        "standing_count": len(standing),
         "problems": problems,
         "threats": threats,
     }
