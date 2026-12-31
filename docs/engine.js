@@ -498,6 +498,11 @@
       });
     }
 
+    Object.keys(outcomes).forEach(function (id) {
+      const outcome = outcomes[id];
+      outcome.fillRate = outcome.demand ? outcome.sold / outcome.demand : 1;
+    });
+
     const totals = {
       products: outcomes,
       oneTimeCost: oneTimeCost,
