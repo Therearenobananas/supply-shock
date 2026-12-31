@@ -194,6 +194,7 @@
     ));
 
     renderExposure(analysis);
+    renderMap(analysis, scenario);
     renderProducts(analysis);
     renderResponses(analysis);
     renderPlan(analysis);
@@ -308,6 +309,166 @@
       "None of these options pays for itself under this shock. The cheapest is " +
       best.response.name + ", at " + fmtMoney(-best.netBenefit) + " a year of extra cost."
     ));
+  }
+
+
+  // ------------------------------------------------------------- route map
+  //
+  // Risk per lane comes straight out of the run: the share of the volume a
+  // shock touches that sails on this lane, times the run's cost. No lane is
+  // coloured by hand.
+
+  const LANE_WAYPOINTS = {
+    "ningbo-la": [[29.87, 121.55], [27.0, 125.0], [30.0, 140.0], [36.0, 170.0], [38.0, -165.0], [33.74, -118.27]],
+    "yantian-la": [[22.56, 114.24], [20.5, 121.5], [28.0, 140.0], [35.0, 170.0], [36.0, -160.0], [33.74, -118.27]],
+    "haiphong-la": [[20.84, 106.69], [17.0, 112.0], [20.5, 121.5], [30.0, 145.0], [36.0, 175.0], [35.0, -155.0], [33.74, -118.27]],
+    "nhava-la": [[18.95, 72.95], [8.0, 77.0], [5.5, 95.0], [10.0, 115.0], [22.0, 130.0], [33.0, 165.0], [36.0, -170.0], [33.74, -118.27]],
+    "ningbo-vancouver": [[29.87, 121.55], [30.0, 140.0], [40.0, 175.0], [47.0, -140.0], [49.28, -123.12]],
+    "yantian-houston": [[22.56, 114.24], [10.0, 110.0], [2.0, 103.0], [-6.0, 96.0], [-30.0, 60.0], [-34.5, 20.0], [-20.0, -25.0], [10.0, -60.0], [22.0, -85.0], [29.76, -95.37]],
+    "haiphong-vancouver": [[20.84, 106.69], [20.5, 121.5], [36.0, 175.0], [46.0, -140.0], [49.28, -123.12]],
+    "nhava-vancouver": [[18.95, 72.95], [5.5, 95.0], [15.0, 120.0], [30.0, 155.0], [40.0, -170.0], [49.28, -123.12]],
+    "lisbon-la": [[38.71, -9.14], [34.0, -25.0], [20.0, -45.0], [9.0, -79.6], [15.0, -100.0], [25.0, -114.0], [33.74, -118.27]],
+    "guadalajara-la": [[20.67, -103.35], [25.0, -106.0], [29.0, -111.0], [33.74, -118.27]]
+  };
+
+  const PORT_NAMES = {
+    "ningbo-la": ["Ningbo", "Los Angeles"], "yantian-la": ["Yantian", "Los Angeles"],
+    "haiphong-la": ["Hai Phong", "Los Angeles"], "nhava-la": ["Nhava Sheva", "Los Angeles"],
+    "ningbo-vancouver": ["Ningbo", "Vancouver"], "yantian-houston": ["Yantian", "Houston"],
+    "haiphong-vancouver": ["Hai Phong", "Vancouver"], "nhava-vancouver": ["Nhava Sheva", "Vancouver"],
+    "lisbon-la": ["Lisbon", "Los Angeles"], "guadalajara-la": ["Guadalajara", "Los Angeles"]
+  };
+
+  const BAND_ORDER = [["High", "High risk"], ["Elevated", "Elevated"], ["Moderate", "Moderate"],
+                      ["Low", "Low"], ["Idle", "Not exposed"], ["Fallback", "Fallback, no volume"]];
+
+  let routeMap = null;
+  let lastLanes = [];
+
+  function laneUnits(laneId, products) {
+    return products.filter(function (p) { return p.lane === laneId; })
+      .reduce(function (total, p) { return total + p.weekly_demand; }, 0);
+  }
+
+  function buildLanes(analysis, scenario) {
+    const exposed = {};
+    (analysis ? analysis.exposure : []).forEach(function (entry) { if (entry.exposed) exposed[entry.productId] = entry; });
+    const affectedUnits = company.products.reduce(function (total, p) {
+      return total + (exposed[p.id] ? p.weekly_demand : 0);
+    }, 0);
+    const totalCost = analysis ? Math.max(0, analysis.costDelta) : 0;
+
+    return Object.keys(company.lanes).map(function (laneId) {
+      const lane = company.lanes[laneId];
+      const products = company.products.filter(function (p) { return p.lane === laneId; });
+      const units = laneUnits(laneId, products);
+      const affected = products.filter(function (p) { return exposed[p.id]; });
+      const affectedOnLane = affected.reduce(function (t, p) { return t + p.weekly_demand; }, 0);
+      const share = affectedUnits > 0 ? affectedOnLane / affectedUnits : 0;
+      const dollars = totalCost * share;
+
+      let band = "Idle";
+      if (units <= 0) band = "Fallback";
+      else if (!analysis || affectedUnits === 0 || affectedOnLane === 0) band = "Idle";
+      else if (share >= 0.5) band = "High";
+      else if (share >= 0.25) band = "Elevated";
+      else if (share >= 0.1) band = "Moderate";
+      else band = "Low";
+
+      const reasons = affected.length
+        ? Array.from(new Set([].concat.apply([], affected.map(function (p) { return exposed[p.id].reasons; }))))
+        : [];
+      const driver = affected.length
+        ? reasons.join(", ") + " hits " + affected.length + (affected.length === 1 ? " product" : " products") +
+          " on this lane: " + Math.round(share * 100) + "% of the volume the shock touches, about " +
+          fmtMoney(dollars, company.currency) + " of the year's added cost."
+        : (units > 0 ? "Nothing on this lane is hit by this shock." : "No volume booked on this lane today. It is kept as a fallback.");
+
+      const best = analysis && analysis.responses && analysis.responses[0];
+      const fix = best && affected.length
+        ? "Best fix in the model: " + best.response.name + " (about " + fmtMoney(Math.max(0, best.netBenefit), company.currency) + " a year better than doing nothing)."
+        : "";
+
+      const names = PORT_NAMES[laneId] || ["Origin", "Destination"];
+      const waypoints = LANE_WAYPOINTS[laneId] || [];
+      const last = waypoints[waypoints.length - 1] || [0, 0];
+
+      return {
+        id: laneId,
+        name: lane.name,
+        band: band,
+        units: units,
+        share: share,
+        dollars: dollars,
+        waypoints: waypoints,
+        status: units <= 0 ? "fallback" : "active",
+        ports: [
+          { name: names[0], lat: waypoints[0][0], lng: waypoints[0][1], hub: false },
+          { name: names[1], lat: last[0], lng: last[1], hub: true }
+        ],
+        popup: '<div class="pop-band" style="color:' + SSMap.colors[band] + '">' + band + " risk</div>" +
+               '<div class="pop-title">' + lane.name + "</div>" +
+               '<p class="pop-note">' + driver + "</p>" +
+               (fix ? '<p class="pop-fix">' + fix + "</p>" : "")
+      };
+    });
+  }
+
+  function laneLegend(lanes) {
+    const holder = document.getElementById("riskmap-legend");
+    holder.innerHTML = "";
+    const counts = {};
+    lanes.forEach(function (lane) { counts[lane.band] = (counts[lane.band] || 0) + 1; });
+    BAND_ORDER.forEach(function (pair) {
+      if (!counts[pair[0]]) return;
+      const span = el("span");
+      const swatch = el("i");
+      swatch.style.background = SSMap.colors[pair[0]];
+      span.appendChild(swatch);
+      span.appendChild(document.createTextNode(pair[1] + " (" + counts[pair[0]] + ")"));
+      holder.appendChild(span);
+    });
+  }
+
+  function laneList(lanes) {
+    const holder = document.getElementById("lane-list");
+    holder.innerHTML = "";
+    lanes.slice().sort(function (a, b) { return b.dollars - a.dollars || b.units - a.units; })
+      .forEach(function (lane) {
+        const item = el("li", "lane-item");
+        item.tabIndex = 0;
+        const dot = el("span", "lane-dot");
+        dot.style.background = SSMap.colors[lane.band];
+        const body = el("div");
+        body.appendChild(el("div", "lane-name", lane.name));
+        body.appendChild(el("div", "lane-meta",
+          lane.band === "Fallback" ? "Fallback route"
+            : lane.band === "Idle" ? "Not exposed"
+            : lane.band + " · " + fmtMoney(lane.dollars, company.currency)));
+        item.appendChild(dot);
+        item.appendChild(body);
+        const focus = function () { if (routeMap) routeMap.focus(lane.id); };
+        item.addEventListener("click", focus);
+        item.addEventListener("keydown", function (event) { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); focus(); } });
+        holder.appendChild(item);
+      });
+  }
+
+  function renderMap(analysis, scenario) {
+    if (!window.SSMap) return;
+    if (!routeMap) {
+      routeMap = SSMap.create(document.getElementById("riskmap"), { theme: "dark" });
+    }
+    const lanes = buildLanes(analysis, scenario);
+    lastLanes = lanes;
+    routeMap.draw(lanes);
+    laneLegend(lanes);
+    laneList(lanes);
+    const lede = document.getElementById("riskmap-lede");
+    if (analysis && scenario) {
+      lede.textContent = "Under " + scenario.name.toLowerCase() + ", " + lanes.filter(function (l) { return l.band === "High" || l.band === "Elevated"; }).length +
+        " of your lanes carry most of the damage. Tap a lane for what drives it and what the model says to do about it.";
+    }
   }
 
   // --------------------------------------------------------------- controls

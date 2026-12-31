@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Supply shock simulator: what a tariff, port closure or factory failure costs you</title>
 <meta name="description" content="Pick a shock, run a year of your supply chain 400 times, and read what breaks, what it costs, and which response pays for itself. Free, runs in your browser.">
+<link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -44,6 +45,21 @@
   <section class="choose" aria-labelledby="choose-heading">
     <h2 id="choose-heading">Pick the bad year</h2>
     <div class="scenarios" id="scenarios" role="list"></div>
+  </section>
+
+  <section class="riskmap" aria-labelledby="riskmap-heading">
+    <div class="riskmap-head">
+      <div>
+        <p class="eyebrow">Route risk</p>
+        <h2 id="riskmap-heading">Where the risk sits</h2>
+        <p class="lede" id="riskmap-lede">Your lanes, drawn as they actually sail. Run a shock above and each lane takes the colour of what that shock does to it.</p>
+      </div>
+      <div class="riskmap-legend" id="riskmap-legend"></div>
+    </div>
+    <div class="riskmap-body">
+      <div class="riskmap-canvas" id="riskmap"></div>
+      <ul class="lane-list" id="lane-list"></ul>
+    </div>
   </section>
 
   <section class="results" id="results" hidden aria-live="polite">
@@ -95,6 +111,9 @@
 
 <script src="demo-data.js"></script>
 <script src="engine.js"></script>
+<script src="vendor/leaflet.js"></script>
+<script src="land.js"></script>
+<script src="map.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

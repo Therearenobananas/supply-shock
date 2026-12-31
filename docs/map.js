@@ -1,0 +1,223 @@
+/* Route risk map. No tiles, no network: the coastline is a simplified public
+   domain outline and the lanes are drawn as sea routes through waypoints, so
+   the whole thing loads in one file and pans without waiting on anything. */
+window.SSMap = (function () {
+  var SHIFT_CUT = -30;
+
+  function shiftLng(lng) { return lng < SHIFT_CUT ? lng + 360 : lng; }
+
+  function wrap(lng, near) {
+    while (lng - near > 180) lng -= 360;
+    while (near - lng > 180) lng += 360;
+    return lng;
+  }
+
+  function greatCircle(a, b, steps) {
+    var rad = Math.PI / 180;
+    var lat1 = a[0] * rad, lon1 = a[1] * rad, lat2 = b[0] * rad, lon2 = b[1] * rad;
+    var d = 2 * Math.asin(Math.sqrt(
+      Math.pow(Math.sin((lat2 - lat1) / 2), 2) +
+      Math.cos(lat1) * Math.cos(lat2) * Math.pow(Math.sin((lon2 - lon1) / 2), 2)));
+    var out = [];
+    if (!d) return [[a[0], a[1]]];
+    for (var i = 0; i <= steps; i++) {
+      var f = i / steps;
+      var A = Math.sin((1 - f) * d) / Math.sin(d);
+      var B = Math.sin(f * d) / Math.sin(d);
+      var x = A * Math.cos(lat1) * Math.cos(lon1) + B * Math.cos(lat2) * Math.cos(lon2);
+      var y = A * Math.cos(lat1) * Math.sin(lon1) + B * Math.cos(lat2) * Math.sin(lon2);
+      var z = A * Math.sin(lat1) + B * Math.sin(lat2);
+      out.push([Math.atan2(z, Math.hypot(x, y)) / rad, Math.atan2(y, x) / rad]);
+    }
+    return out;
+  }
+
+  function smooth(points, passes, window) {
+    var pts = points.map(function (p) { return [p[0], p[1]]; });
+    var half = Math.floor(window / 2);
+    for (var pass = 0; pass < passes; pass++) {
+      var out = [pts[0]];
+      for (var i = 1; i < pts.length - 1; i++) {
+        var lo = Math.max(0, i - half), hi = Math.min(pts.length, i + half + 1);
+        var sy = 0, sx = 0;
+        for (var j = lo; j < hi; j++) { sy += pts[j][0]; sx += pts[j][1]; }
+        out.push([sy / (hi - lo), sx / (hi - lo)]);
+      }
+      out.push(pts[pts.length - 1]);
+      pts = out;
+    }
+    return pts;
+  }
+
+  function seaPath(waypoints) {
+    var start = shiftLng(waypoints[0][1]);
+    var out = [[waypoints[0][0], start]];
+    var prev = start;
+    for (var i = 0; i < waypoints.length - 1; i++) {
+      var seg = greatCircle(waypoints[i], waypoints[i + 1], 24).slice(1);
+      for (var k = 0; k < seg.length; k++) {
+        var lng = wrap(shiftLng(seg[k][1]), prev);
+        out.push([seg[k][0], lng]);
+        prev = lng;
+      }
+    }
+    return smooth(out, 2, 9);
+  }
+
+  function shiftedLand() {
+    var out = { type: "FeatureCollection", features: [] };
+    (window.SS_LAND.features || []).forEach(function (feature) {
+      [0, -360].forEach(function (offset) {
+        var rings = feature.geometry.coordinates.map(function (ring) {
+          return ring.map(function (pt) { return [shiftLng(pt[0]) + offset, pt[1]]; });
+        });
+        out.features.push({ type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: rings } });
+      });
+    });
+    return out;
+  }
+
+  var COLORS = {
+    High: "#c2483b", Elevated: "#e09b3d", Moderate: "#d6b25c", Low: "#5e8c7b", Idle: "#8a8172", Fallback: "#5a5449"
+  };
+
+  function Map(host, options) {
+    options = options || {};
+    var theme = options.theme || "dark";
+    var pal = theme === "dark"
+      ? { ocean: "#100e0b", land: "#231e17", coast: "#3b3327", ink: "#e8e2d2", muted: "#9a9384", rule: "#3a342a" }
+      : { ocean: "#fcfbf7", land: "#ede9de", coast: "#d5cfc1", ink: "#2b2b26", muted: "#6e6a5e", rule: "#ded8ca" };
+
+    var map = L.map(host, {
+      zoomControl: false,
+      attributionControl: false,
+      scrollWheelZoom: false,
+      preferCanvas: true,
+      minZoom: 1,
+      maxZoom: 7,
+      zoomSnap: 0.25,
+      worldCopyJump: false,
+      maxBoundsViscosity: 0.6
+    });
+
+    L.control.zoom({ position: "bottomright" }).addTo(map);
+
+    map.createPane("land");
+    map.getPane("land").style.zIndex = 200;
+    map.createPane("routes");
+    map.getPane("routes").style.zIndex = 400;
+
+    var landLayer = L.geoJSON(shiftedLand(), {
+      pane: "land",
+      style: { color: pal.coast, weight: 0.6, fillColor: pal.land, fillOpacity: 1, interactive: false }
+    }).addTo(map);
+
+    function toggleLabels() {
+      var show = map.getZoom() >= 2.2;
+      var nodes = host.querySelectorAll(".ss-label");
+      for (var i = 0; i < nodes.length; i++) nodes[i].style.display = show ? "" : "none";
+    }
+
+    var routeGroup = L.layerGroup().addTo(map);
+    var portGroup = L.layerGroup().addTo(map);
+    var current = [];
+
+    function bounds(points) {
+      var lats = [], lngs = [];
+      points.forEach(function (p) { lats.push(p[0]); lngs.push(p[1]); });
+      return L.latLngBounds([Math.min.apply(null, lats), Math.min.apply(null, lngs)],
+                            [Math.max.apply(null, lats), Math.max.apply(null, lngs)]);
+    }
+
+    function drawPorts(lanes) {
+      portGroup.clearLayers();
+      var seen = {};
+      lanes.forEach(function (lane) {
+        (lane.ports || []).forEach(function (port) {
+          var key = port.name;
+          if (seen[key]) return;
+          seen[key] = 1;
+          L.circleMarker([port.lat, shiftLng(port.lng)], {
+            radius: port.hub ? 5 : 3.6,
+            color: pal.ink, weight: 1, opacity: 0.9,
+            fillColor: theme === "dark" ? "#0f0d0a" : "#ffffff", fillOpacity: 1, interactive: false
+          }).addTo(portGroup);
+          if (port.label !== false) {
+            L.marker([port.lat, shiftLng(port.lng)], {
+              interactive: false,
+              icon: L.divIcon({ className: "ss-label" + (theme === "dark" ? " ss-label-dark" : ""), html: port.name, iconSize: [0, 0] })
+            }).addTo(portGroup);
+          }
+        });
+      });
+    }
+
+    function draw(lanes) {
+      current = lanes;
+      routeGroup.clearLayers();
+      var maxWeight = 1;
+      lanes.forEach(function (l) { if (l.status !== "fallback") maxWeight = Math.max(maxWeight, l.units || 1); });
+
+      lanes.slice().sort(function (a, b) { return (a.status === "fallback" ? 0 : 1) - (b.status === "fallback" ? 0 : 1); })
+        .forEach(function (lane) {
+          var path = seaPath(lane.waypoints);
+          var fallback = lane.status === "fallback";
+          var weight = fallback ? 1.2 : 1.6 + 2.2 * Math.min(1, (lane.units || 1) / maxWeight);
+          var line = L.polyline(path, {
+            pane: "routes",
+            color: lane.colour || COLORS[lane.band] || COLORS.Fallback,
+            weight: weight,
+            opacity: fallback ? 0.55 : 0.95,
+            dashArray: fallback ? "4 5" : null,
+            lineCap: "round",
+            lineJoin: "round"
+          }).addTo(routeGroup);
+
+          if (lane.rail) {
+            L.polyline([[lane.rail.from[0], shiftLng(lane.rail.from[1])], [lane.rail.to[0], shiftLng(lane.rail.to[1])]], {
+              pane: "routes",
+              color: lane.colour || COLORS[lane.band] || COLORS.Fallback,
+              weight: fallback ? 1 : Math.max(1.2, weight * 0.65),
+              opacity: fallback ? 0.45 : 0.8,
+              dashArray: "5 4"
+            }).addTo(routeGroup);
+          }
+
+          line.bindTooltip(lane.name + " · " + lane.band + " risk", { sticky: true, className: "ss-tip" + (theme === "dark" ? " ss-tip-dark" : "") });
+          if (lane.popup) line.bindPopup(lane.popup, { className: "ss-popup" + (theme === "dark" ? " ss-popup-dark" : ""), maxWidth: 280 });
+          line.on("mouseover", function () { line.setStyle({ weight: weight + 2.4, opacity: 1 }); });
+          line.on("mouseout", function () { line.setStyle({ weight: weight, opacity: fallback ? 0.55 : 0.95 }); });
+          lane._line = line;
+          lane._bounds = bounds(path);
+          if (lane.ports && lane.ports.length >= 2) {
+            lane.ports[0].lat = path[0][0]; lane.ports[0].lng = path[0][1];
+            lane.ports[lane.ports.length - 1].lat = path[path.length - 1][0];
+            lane.ports[lane.ports.length - 1].lng = path[path.length - 1][1];
+          }
+        });
+
+      drawPorts(lanes);
+      var live = lanes.filter(function (l) { return l.status !== "fallback" && l._bounds; });
+      var use = live.length ? live : lanes.filter(function (l) { return l._bounds; });
+      var all = [];
+      use.forEach(function (l) { all.push(l._bounds.getSouthWest(), l._bounds.getNorthEast()); });
+      var box = L.latLngBounds(all);
+      map.fitBounds(box, { padding: [44, 44] });
+      map.setMaxBounds(box.pad(0.6));
+      toggleLabels();
+    }
+
+    function focus(laneId) {
+      var lane = current.filter(function (l) { return l.id === laneId; })[0];
+      if (!lane || !lane._bounds) return;
+      map.fitBounds(lane._bounds, { padding: [40, 40], maxZoom: 5 });
+      if (lane._line && lane.popup) lane._line.openPopup();
+    }
+
+    map.on("zoomend", toggleLabels);
+
+    return { map: map, draw: draw, focus: focus, palette: pal };
+  }
+
+  return { create: Map, colors: COLORS, seaPath: seaPath };
+})();
