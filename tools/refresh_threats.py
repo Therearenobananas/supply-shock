@@ -238,6 +238,8 @@ def main():
     parser.add_argument("--key", default=os.environ.get("FIRMS_MAP_KEY", ""))
     args = parser.parse_args()
 
+    import sys as _sys, os as _os
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
     with open(args.sites) as handle:
         config = json.load(handle)
     sites = config["sites"]
@@ -253,6 +255,14 @@ def main():
         threats += firms_threats(sites, args.key)
     except Exception as exc:
         problems.append(f"FIRMS: {exc}")
+    try:
+        from news_layer import news_threats
+        threats += news_threats(sites, lanes)
+    except Exception as exc:  # a dead feed must not blank the layer
+        problems.append(f"news: {exc}")
+
+    for threat in threats:
+        threat.setdefault("category", "environmental")
 
     threats.sort(key=lambda t: -t["score"])
     payload = {
@@ -263,8 +273,12 @@ def main():
              "what": "UN and EU disaster alerts, all hazard types, with alert levels"},
             {"name": "NASA FIRMS", "url": "https://firms.modaps.eosdis.nasa.gov/",
              "what": "satellite fire detections, last 24 hours"},
+            {"name": "Google News", "url": "https://news.google.com/",
+             "what": "political and economic reporting, one feed per threat type, outlet and date on every record"},
         ],
         "radius_km": {"site": 600, "lane": 450, "fire": 150},
+        "by_category": {cat: sum(1 for t in threats if t.get("category") == cat)
+                        for cat in ("environmental", "political", "economic")},
         "problems": problems,
         "threats": threats,
     }

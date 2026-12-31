@@ -1,6 +1,6 @@
 {
  "company": "Northwind Home Goods",
- "fetched_at": "2026-12-30T23:41:29-05:00",
+ "fetched_at": "2026-12-31T00:06:33-05:00",
  "sources": [
   {
    "name": "GDACS",
@@ -11,6 +11,11 @@
    "name": "NASA FIRMS",
    "url": "https://firms.modaps.eosdis.nasa.gov/",
    "what": "satellite fire detections, last 24 hours"
+  },
+  {
+   "name": "Google News",
+   "url": "https://news.google.com/",
+   "what": "political and economic reporting, one feed per threat type, outlet and date on every record"
   }
  ],
  "radius_km": {
@@ -18,8 +23,197 @@
   "lane": 450,
   "fire": 150
  },
+ "by_category": {
+  "environmental": 10,
+  "political": 6,
+  "economic": 2
+ },
  "problems": [],
  "threats": [
+  {
+   "id": "news-869099531506",
+   "source": "Hellenic Shipping News",
+   "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOUzY0TmxlUUptZkE1WFlob3hTNC1kWlVONnh5Y0U3Vmt5OUZnMC1zV0NqdFY5MnNwSExnMU9ZM1NGcVNoRFM5ejFKT1ZJTGlPZGZjZC1YQXhqbWw2SEd4N2hVRkFjMFlDOHJPSlJZdzhSSUZISFpjck1BeU14d2QyaUNNWUJtZDJWZFMzM096TjVYa3R1S0FMeW5pcVlNWEE?oc=5",
+   "date": "2026-12-30",
+   "updated": "2026-12-30",
+   "kind": "sanctions or export controls",
+   "category": "political",
+   "title": "China export policy to steer global fertilizer trade in 2027",
+   "place": "China",
+   "lat": 35.0,
+   "lon": 105.0,
+   "nearest_site": "Jiangsu Ceramics Co.",
+   "distance_km": 1508,
+   "lane": "yantian-la",
+   "lane_name": "yantian-la",
+   "lane_km": 22,
+   "alert": "reported",
+   "score": 72.6,
+   "level": "High",
+   "basis": "Reported by Hellenic Shipping News on 2026-12-30: a sanctions or export controls story naming China, 1508 km from the Jiangsu Ceramics Co. site and 22 km from the yantian-la lane. This is a news report, not an official alert.",
+   "mitigation": "Sanctions change what can legally move and who can carry it. Check the goods and the counterparty against the current list before the next booking, and keep the paperwork for the shipment you already have at sea."
+  },
+  {
+   "id": "news-379029386271",
+   "source": "Trendsnafrica",
+   "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOUDFsZFpfOWl2YVFsb3BMd294QWhSdGNVSEZvVEptS2pnLVRxa1g4encyOXBtanh6RE5jLW1xSEU3Z2lrZ09oekI5ajdLemF5eDRsMHJJY0NsMm1EUFBxX0hvbkp6UmQxTE5FMnFhSk9TeGNETkdoUUI2R2ZNVmJoSUVXd3JSRHA5Vm43YWgzSDNKVEV6TXc2V1VaWFdDXzAxc1Q2M2o1SFR1d29fOGJYMkRYTEg1RTZqWjB5MGlzZmp1TVhraG9uNno0bkNOdHVt0gHYAUFVX3lxTE1xdndPRDVVWUhVVUxJUjJLVnoxYzF4eDcydmttN0JYY3JNZTk4Vmw5X3JqN2Flc3dGd3hPNU50Mmx2QzVPM1ZvOXhTTzZSWDdRTWY3MWNYckFEd1lfZ1FzQ244QWx6Ri1VQmVBWlVRcEdOVWRzcVlSRnI5OE1NaXhIOURxdENya29EZkxiZ3B1U1VweXd5Y09SYmo5LWwyRVJFMEtmQ25DQTRwUzRCZms2SlNOYVlmcUxDeU51RXdITHViWlZxQjNjZk15bmJDV0RsMm9WSVlxeQ?oc=5",
+   "date": "2026-12-16",
+   "updated": "2026-12-16",
+   "kind": "freight rate spike",
+   "category": "economic",
+   "title": "Morocco Considers New Coastal Shipping Routes As Freight Costs From Shanghai To Casablanca Surge By Up To 47%",
+   "place": "Shanghai",
+   "lat": 31.2,
+   "lon": 121.5,
+   "nearest_site": "Jiangsu Ceramics Co.",
+   "distance_km": 86,
+   "lane": "nhava-vancouver",
+   "lane_name": "nhava-vancouver",
+   "lane_km": 19,
+   "alert": "reported",
+   "score": 46.7,
+   "level": "Elevated",
+   "basis": "Reported by Trendsnafrica on 2026-12-16: a freight rate spike story naming Shanghai, 86 km from the Jiangsu Ceramics Co. site and 19 km from the nhava-vancouver lane. This is a news report, not an official alert.",
+   "mitigation": "Rates on this lane are moving. Lock the rate for the shipments you know about and price the rest at the higher number, so the margin is not a surprise."
+  },
+  {
+   "id": "news-979296065868",
+   "source": "Kuehne+Nagel",
+   "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQUTZuOWE1ZEFaUmlqQnc5YU1uUjk5WGllR0w1NzJfbkNWSnYwbDZWMGkwRzZtNVJlQlJiV2k5RnJGWjBSNy1XWWtwQXRBLTFZSVEzZXU5S2haOFdpaGswSkJiMi1xWnRSVjVnd2dwZVNNZ1Z0MUtLY0tfUFRBRkRmMV83V1J4YnhJZGFvYXR3?oc=5",
+   "date": "2026-12-25",
+   "updated": "2026-12-25",
+   "kind": "conflict",
+   "category": "political",
+   "title": "Red Sea attack lifts container futures, but oversupply still clouds 2027 outlook",
+   "place": "Red Sea",
+   "lat": 15.0,
+   "lon": 41.0,
+   "nearest_site": "Nhava Sheva",
+   "distance_km": 3421,
+   "lane": "nhava-vancouver",
+   "lane_name": "nhava-vancouver",
+   "lane_km": 2045,
+   "alert": "reported",
+   "score": 31.5,
+   "level": "Moderate",
+   "basis": "Reported by Kuehne+Nagel on 2026-12-25: a conflict story naming Red Sea, 3421 km from the Nhava Sheva site and 2045 km from the nhava-vancouver lane. This is a news report, not an official alert.",
+   "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
+  },
+  {
+   "id": "news-729280810046",
+   "source": "The Loadstar",
+   "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNaDItdHJrMkpjaWFFVVNsNHB3eWszb2prTU9vTWs1MVEzQm9RcG9OSjZvMmtqUl94OHZleDVlcFh2VTlxRUNua3drTy04ZHBWUTRCMmh6dV9QRWQtWVFoZ2Y4YXQ1NDRHT1NOYUUyYko2SFd1RWFBc3dXbW5nZ2JXMXpUbHFnRE5kTGlRUkVCVmdmQQ?oc=5",
+   "date": "2026-12-18",
+   "updated": "2026-12-18",
+   "kind": "freight rate spike",
+   "category": "economic",
+   "title": "News Ocean freight rates ex-India set to rise as export volumes grow",
+   "place": "India",
+   "lat": 20.0,
+   "lon": 78.0,
+   "nearest_site": "Nhava Sheva",
+   "distance_km": 542,
+   "lane": "nhava-vancouver",
+   "lane_name": "nhava-vancouver",
+   "lane_km": 384,
+   "alert": "reported",
+   "score": 29.2,
+   "level": "Moderate",
+   "basis": "Reported by The Loadstar on 2026-12-18: a freight rate spike story naming India, 542 km from the Nhava Sheva site and 384 km from the nhava-vancouver lane. This is a news report, not an official alert.",
+   "mitigation": "Rates on this lane are moving. Lock the rate for the shipments you know about and price the rest at the higher number, so the margin is not a surprise."
+  },
+  {
+   "id": "news-744937167058",
+   "source": "Business Upturn",
+   "source_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNa00yTF9FaVlmSVEzN0JSR000ZWFqS2NTMFB6ZFptZUZKX1hmX1NPcWVkSmdnWmdDaWUzemkxc0JLNHFjUkpIWTdYd2Eya3ltVjF4TWpLT1pFOGk3Z3pNaG5nVnVrWW4wUG5sM29tOWN4T1ZaM0czQ2luZ1ZPZktpR3hOSVZMZjMzekZhUnBlcTJMSXJYNzlZTlltdEZXdlU4VVo4eEQ1ODZXMFhKcFllbUlHMDRIM19CSmlHekktbVV2NVdNN1lwd3dyWDJFQnM?oc=5",
+   "date": "2026-12-29",
+   "updated": "2026-12-29",
+   "kind": "trade restriction",
+   "category": "political",
+   "title": "Russia sends LNG tanker east through Arctic as January 1 EU import ban forces shift towards Asia",
+   "place": "Russia",
+   "lat": 60.0,
+   "lon": 90.0,
+   "nearest_site": "Jaipur Textile Mills",
+   "distance_km": 3836,
+   "lane": "ningbo-vancouver",
+   "lane_name": "ningbo-vancouver",
+   "lane_km": 2001,
+   "alert": "reported",
+   "score": 22.8,
+   "level": "Moderate",
+   "basis": "Reported by Business Upturn on 2026-12-29: a trade restriction story naming Russia, 3836 km from the Jaipur Textile Mills site and 2001 km from the ningbo-vancouver lane. This is a news report, not an official alert.",
+   "mitigation": "A restriction or ban reroutes volume and changes the landed cost. Confirm which tariff code and origin the next shipment will clear under before it sails."
+  },
+  {
+   "id": "news-921525872020",
+   "source": "ClashReport",
+   "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaWEzNkQ5SU1vMm5tUXBtcUxCVHM1cmN1WnFvQmc3a29LeW4xaFRxQmRJdDBCNFVyQndyMm9oRFlzbHNaWll5SGtmakMxQkpHdGZpUk1IZEc5eXQ2R1RDaWpUV3pzX0NFRkF0SXJTT1JjSHBrRTEtQXp5REFORWVIWGRGRTZUNEh1czdGVElmSXBoYktXMmxYUDRmZlZoWk5rU1dZR1FYeXRHOU80a1dKTnFtTEE2UQ?oc=5",
+   "date": "2026-12-17",
+   "updated": "2026-12-17",
+   "kind": "canal or strait restriction",
+   "category": "political",
+   "title": "Hormuz Shipping Traffic Down 97%: World Chokepoints in 2026 Data",
+   "place": "Hormuz",
+   "lat": 26.5,
+   "lon": 56.5,
+   "nearest_site": "Nhava Sheva",
+   "distance_km": 1882,
+   "lane": "nhava-vancouver",
+   "lane_name": "nhava-vancouver",
+   "lane_km": 722,
+   "alert": "reported",
+   "score": 22.4,
+   "level": "Moderate",
+   "basis": "Reported by ClashReport on 2026-12-17: a canal or strait restriction story naming Hormuz, 1882 km from the Nhava Sheva site and 722 km from the nhava-vancouver lane. This is a news report, not an official alert.",
+   "mitigation": "A restriction at a chokepoint adds transit days or forces the long way round. Price the Cape or the alternate canal routing now, and hold a week of cover on this lane."
+  },
+  {
+   "id": "news-744030820547",
+   "source": "Riviera Maritime Media",
+   "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPWW9ObzdwYmoyaDB0NjAta1pHZzM4NVZJOTJvNDRfUVJCX1FiM2JMOVQzX0k4TENadUNPQzgxNmpZcW5JTUJLQXFJM05kWWkwZXV3M0p3S3RZZnVnMGo1YXdxdGdDWGN3RXk0UWdTbEI2ZlBtWXFGNVgyemF3NGhsbW1NX0pKWXpwUlBtQVE4UGZiN2FOZG5GSHNzaGd2a09aUVJ2bDFxWW8wWGU3TFlNdHREdm1PUQ?oc=5",
+   "date": "2026-12-11",
+   "updated": "2026-12-11",
+   "kind": "conflict",
+   "category": "political",
+   "title": "Iran, Houthis issue fresh attack threats in Hormuz and Saudi Arabia",
+   "place": "Saudi Arabia",
+   "lat": 24.0,
+   "lon": 45.0,
+   "nearest_site": "Nhava Sheva",
+   "distance_km": 2941,
+   "lane": "nhava-vancouver",
+   "lane_name": "nhava-vancouver",
+   "lane_km": 1037,
+   "alert": "reported",
+   "score": 18.9,
+   "level": "Moderate",
+   "basis": "Reported by Riviera Maritime Media on 2026-12-11: a conflict story naming Saudi Arabia, 2941 km from the Nhava Sheva site and 1037 km from the nhava-vancouver lane. This is a news report, not an official alert.",
+   "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
+  },
+  {
+   "id": "news-289670028593",
+   "source": "Ship & Bunker",
+   "source_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOcldtbkhNbDQ3Vnl6QV9UX3AweVQ5OTVBZzZCWjRUNDIxcGMwUnJNM0xZUHBFaHNxbTRFSUtRZ0dIMlZBUmF4SzVxQ0M0NnVFZTkxOVlZWmpfN0RCOHBCbzJMV3AzdmwzclEzSmxnUFZhanZmY3p3VFJLYW1zdWFzdDdJUTk0MDlzTUM0VkczZmRNcDJldXp3cnE4dTdadlNxRzQ4dUNZY2RVWDhVVXRUMGZ5cmxzdlNNRVBlNVVfNFJqZVVvWWhsZG5pM0wxUThpX0E?oc=5",
+   "date": "2026-12-10",
+   "updated": "2026-12-10",
+   "kind": "conflict",
+   "category": "political",
+   "title": "Intermittent Hormuz Attacks and Houthi Blockade of Saudi Ships to Persist Next Year: Windward",
+   "place": "Hormuz",
+   "lat": 26.5,
+   "lon": 56.5,
+   "nearest_site": "Nhava Sheva",
+   "distance_km": 1882,
+   "lane": "nhava-vancouver",
+   "lane_name": "nhava-vancouver",
+   "lane_km": 722,
+   "alert": "reported",
+   "score": 18.9,
+   "level": "Moderate",
+   "basis": "Reported by Ship & Bunker on 2026-12-10: a conflict story naming Hormuz, 1882 km from the Nhava Sheva site and 722 km from the nhava-vancouver lane. This is a news report, not an official alert.",
+   "mitigation": "Conflict risk on a lane shows up as war-risk insurance premiums and reroutes before it shows up as a delay. Price the alternate routing now and check whether your cover still applies on this lane."
+  },
   {
    "id": "gdacs-1585209-1755374",
    "source": "GDACS",
@@ -39,7 +233,8 @@
    "score": 17.2,
    "level": "Low",
    "basis": "Green alert earthquake from GDACS, 2090 km from Ningbo and 74 km from the haiphong-vancouver lane.",
-   "mitigation": "Check the factory's structural and power status directly. Even without damage, inland transport in the region slows for a week or more."
+   "mitigation": "Check the factory's structural and power status directly. Even without damage, inland transport in the region slows for a week or more.",
+   "category": "environmental"
   },
   {
    "id": "gdacs-1585053-1755210",
@@ -60,7 +255,8 @@
    "score": 17.1,
    "level": "Low",
    "basis": "Green alert earthquake from GDACS, 2095 km from Ningbo and 76 km from the haiphong-vancouver lane.",
-   "mitigation": "Check the factory's structural and power status directly. Even without damage, inland transport in the region slows for a week or more."
+   "mitigation": "Check the factory's structural and power status directly. Even without damage, inland transport in the region slows for a week or more.",
+   "category": "environmental"
   },
   {
    "id": "gdacs-1584874-1755019",
@@ -81,7 +277,8 @@
    "score": 16.9,
    "level": "Low",
    "basis": "Green alert earthquake from GDACS, 1646 km from Guadalajara Ceramica and 83 km from the lisbon-la lane.",
-   "mitigation": "Check the factory's structural and power status directly. Even without damage, inland transport in the region slows for a week or more."
+   "mitigation": "Check the factory's structural and power status directly. Even without damage, inland transport in the region slows for a week or more.",
+   "category": "environmental"
   },
   {
    "id": "gdacs-1104253-191",
@@ -102,7 +299,30 @@
    "score": 16.3,
    "level": "Low",
    "basis": "Green alert flood from GDACS, 1201 km from Surabaya Woodcraft and 289 km from the yantian-houston lane.",
-   "mitigation": "Expect inland road and rail delays for a fortnight after the water drops. Hold two extra weeks on the affected line and ask the factory what their own inbound freight looks like."
+   "mitigation": "Expect inland road and rail delays for a fortnight after the water drops. Hold two extra weeks on the affected line and ask the factory what their own inbound freight looks like.",
+   "category": "environmental"
+  },
+  {
+   "id": "gdacs-1585307-1755484",
+   "source": "GDACS",
+   "source_url": "https://www.gdacs.org/report.aspx?eventid=1585307&episodeid=1755484&eventtype=EQ",
+   "date": "2026-12-31",
+   "updated": "2026-12-31",
+   "kind": "earthquake",
+   "title": "Earthquake in Southwest Indian Ridge",
+   "place": "Southwest Indian Ridge",
+   "lat": -31.2906,
+   "lon": 58.3831,
+   "distance_km": 5799,
+   "nearest_site": "Nhava Sheva",
+   "lane": "yantian-houston",
+   "lane_km": 122,
+   "alert": "Green",
+   "score": 15.9,
+   "level": "Low",
+   "basis": "Green alert earthquake from GDACS, 5799 km from Nhava Sheva and 122 km from the yantian-houston lane.",
+   "mitigation": "Check the factory's structural and power status directly. Even without damage, inland transport in the region slows for a week or more.",
+   "category": "environmental"
   },
   {
    "id": "gdacs-1584902-1755055",
@@ -123,7 +343,8 @@
    "score": 15.9,
    "level": "Low",
    "basis": "Green alert earthquake from GDACS, 5801 km from Nhava Sheva and 121 km from the yantian-houston lane.",
-   "mitigation": "Check the factory's structural and power status directly. Even without damage, inland transport in the region slows for a week or more."
+   "mitigation": "Check the factory's structural and power status directly. Even without damage, inland transport in the region slows for a week or more.",
+   "category": "environmental"
   },
   {
    "id": "gdacs-1585239-1755407",
@@ -144,7 +365,30 @@
    "score": 15.4,
    "level": "Low",
    "basis": "Green alert earthquake from GDACS, 2745 km from Surabaya Woodcraft and 139 km from the yantian-houston lane.",
-   "mitigation": "Check the factory's structural and power status directly. Even without damage, inland transport in the region slows for a week or more."
+   "mitigation": "Check the factory's structural and power status directly. Even without damage, inland transport in the region slows for a week or more.",
+   "category": "environmental"
+  },
+  {
+   "id": "gdacs-1585305-1755486",
+   "source": "GDACS",
+   "source_url": "https://www.gdacs.org/report.aspx?eventid=1585305&episodeid=1755486&eventtype=EQ",
+   "date": "2026-12-31",
+   "updated": "2026-12-31",
+   "kind": "earthquake",
+   "title": "Earthquake in South Of Java, Indonesia",
+   "place": "South Of Java, Indonesia",
+   "lat": -9.4194,
+   "lon": 111.8264,
+   "distance_km": 262,
+   "nearest_site": "Surabaya Woodcraft",
+   "lane": null,
+   "lane_km": 1571,
+   "alert": "Green",
+   "score": 13.8,
+   "level": "Low",
+   "basis": "Green alert earthquake from GDACS, 262 km from Surabaya Woodcraft.",
+   "mitigation": "Check the factory's structural and power status directly. Even without damage, inland transport in the region slows for a week or more.",
+   "category": "environmental"
   },
   {
    "id": "gdacs-1034783-6",
@@ -165,7 +409,8 @@
    "score": 11.2,
    "level": "Low",
    "basis": "Green alert wildfire from GDACS, 5722 km from Houston and 446 km from the yantian-houston lane.",
-   "mitigation": "Fires near a factory cluster usually show up first as power cuts and road closures, not as damage to the plant. Confirm backup power with the factory and hold two extra weeks of the line."
+   "mitigation": "Fires near a factory cluster usually show up first as power cuts and road closures, not as damage to the plant. Confirm backup power with the factory and hold two extra weeks of the line.",
+   "category": "environmental"
   },
   {
    "id": "gdacs-1585266-1755439",
@@ -186,7 +431,8 @@
    "score": 10.9,
    "level": "Low",
    "basis": "Green alert earthquake from GDACS, 498 km from Guadalajara Ceramica and 302 km from the lisbon-la lane.",
-   "mitigation": "Check the factory's structural and power status directly. Even without damage, inland transport in the region slows for a week or more."
+   "mitigation": "Check the factory's structural and power status directly. Even without damage, inland transport in the region slows for a week or more.",
+   "category": "environmental"
   }
  ]
 }

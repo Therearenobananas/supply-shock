@@ -493,11 +493,11 @@
       const item = el("li", "lane-item threat");
       item.tabIndex = 0;
       const dot = el("span", "lane-dot");
-      dot.style.background = SSMap.threatColors[threat.level] || "#8a8172";
+      dot.style.background = (SSMap.threatCategories && SSMap.threatCategories[threat.category]) || SSMap.threatColors[threat.level] || "#8a8172";
       const body = el("div");
       body.appendChild(el("div", "lane-name", threat.title));
       body.appendChild(el("div", "lane-meta",
-        threat.level + " · " + threat.source + " · " + threat.date));
+        (threat.category ? threat.category + " · " : "") + threat.level + " · " + threat.source + " · " + threat.date));
       item.appendChild(dot);
       item.appendChild(body);
       const open = function () {
@@ -522,12 +522,23 @@
     const stamp = new Date(threatData.fetched_at);
     when.textContent = stamp.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
     if (!threats.length) {
-      count.innerHTML = "<strong>Nothing within range of your lanes.</strong> Checked GDACS disaster alerts and NASA fire detections; the nearest event is outside the radius that matters.";
+      count.innerHTML = "<strong>Nothing within range of your lanes.</strong> Checked GDACS disaster alerts, NASA fire detections and news reporting on political and economic threats; the nearest event is outside the radius that matters.";
     } else {
       count.innerHTML = "<strong>" + threats.length + (threats.length === 1 ? " live event" : " live events") +
         "</strong> within range of your lanes. Highest: <strong>" + worst + "</strong>. " +
         "Modelled exposure for the run above is a separate number - the model says what a shock would cost, " +
-        "these are what is actually happening near the route this week.";
+        "these are what is actually happening near the route this week." +
+        (threatData.by_category ? " By category: " + threatData.by_category.environmental + " environmental, " +
+          threatData.by_category.political + " political, " + threatData.by_category.economic + " economic." : "");
+    }
+    const legend = document.getElementById("live-legend");
+    if (legend) {
+      const cats = threatData.by_category || {};
+      legend.innerHTML = ["environmental", "political", "economic"].map(function (cat) {
+        const colour = (SSMap.threatCategories && SSMap.threatCategories[cat]) || "#8a8172";
+        return '<span class="legend-item"><span class="legend-dot" style="background:' + colour + '"></span>' +
+          cat + (cats[cat] !== undefined ? " " + cats[cat] : "") + "</span>";
+      }).join("");
     }
     if (routeMap) { routeMap.setThreats(threats); threatsApplied = true; }
     threatRows();
