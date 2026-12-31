@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply shock simulator: what a tariff, port closure or factory failure costs you</title>
+<meta name="description" content="Pick a shock, run a year of your supply chain 400 times, and read what breaks, what it costs, and which response pays for itself. Free, runs in your browser.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="name">supply-shock</span>
+    </div>
+    <p class="tagline">What a tariff, a port closure or a factory failure would cost a small importer, and which fix is worth paying for.</p>
+    <p class="sub">A demo company, five shocks, 400 simulated years per run. No signup, nothing saved, runs in your browser.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="company" aria-labelledby="company-heading">
+    <h2 id="company-heading">The company</h2>
+    <div class="company-grid">
+      <div class="company-card">
+        <h3 id="company-name">Northwind Home Goods</h3>
+        <p id="company-blurb"></p>
+        <dl class="facts" id="company-facts"></dl>
+      </div>
+      <div class="company-products">
+        <table class="products" id="product-table">
+          <thead>
+            <tr><th>product</th><th>made in</th><th class="num">units/wk</th><th class="num">margin</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="hint">Two of the four come out of China. Every one of them lands at Los Angeles.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="choose" aria-labelledby="choose-heading">
+    <h2 id="choose-heading">Pick the bad year</h2>
+    <div class="scenarios" id="scenarios" role="list"></div>
+  </section>
+
+  <section class="results" id="results" hidden aria-live="polite">
+    <div class="results-head">
+      <div>
+        <p class="eyebrow">Simulation result</p>
+        <h2 id="result-title"></h2>
+        <p class="lede" id="result-lede"></p>
+      </div>
+      <button class="ghost" id="rerun" type="button">Run another year</button>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="columns">
+      <div class="panel">
+        <h3>Where it breaks</h3>
+        <div id="exposure" class="exposure"></div>
+        <div id="products" class="product-rows"></div>
+      </div>
+      <div class="panel">
+        <h3>What you can do, cheapest first</h3>
+        <div id="responses" class="responses"></div>
+        <div id="plan" class="plan"></div>
+      </div>
+    </div>
+
+    <p class="fineprint" id="fineprint"></p>
+  </section>
+
+  <section class="how" aria-labelledby="how-heading">
+    <h2 id="how-heading">How it works</h2>
+    <ol class="steps">
+      <li><strong>A week at a time.</strong> Demand arrives, stock is sold, orders placed weeks ago land, and a reorder goes out when the inventory position hits the reorder point. Supplier capacity and lane capacity decide how much of that order actually ships.</li>
+      <li><strong>Shocks bite where they land.</strong> A tariff raises unit cost on the targeted country. A port closure zeroes lane capacity and adds queue time. A factory failure cuts output. A route cut adds a detour and doubles freight.</li>
+      <li><strong>The same year, twice.</strong> Demand and shock severity are drawn once and reused, so comparing a response to doing nothing compares the response, not the weather. Costs cover purchase, freight, holding, the cash tied up in stock, and the margin lost on sales you cannot fill.</li>
+    </ol>
+    <p class="hint">This page runs the same model as the open-source tool. The source, the company file and the scenario files are all in <a id="repo-link" href="https://github.com/Therearenobananas/supply-shock">the repository</a>.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>supply-shock · a supply chain shock simulator for small importers</p>
+    <p class="fineprint">The company is fictional. The mechanics are not.</p>
+  </div>
+</footer>
+
+<script src="demo-data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

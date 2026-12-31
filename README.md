@@ -10,6 +10,10 @@ years are, and which of your options actually pays for itself.
 
 Python 3.8+, standard library only. Nothing to install.
 
+There is a hosted demo of the same engine, with the demo company and all five
+scenarios, at <https://therearenobananas.github.io/supply-shock/>. It runs in the
+browser, so you can click a shock and read the report without installing anything.
+
 ```bash
 git clone https://github.com/Therearenobananas/supply-shock.git
 cd supply-shock
