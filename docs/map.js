@@ -81,11 +81,18 @@ window.SSMap = (function () {
     High: "#c2483b", Elevated: "#e09b3d", Moderate: "#d6b25c", Low: "#5e8c7b", Idle: "#8a8172", Fallback: "#5a5449"
   };
 
+  var LABEL_OFFSET = {
+    "Hai Phong": [-74, -6], "Yantian": [10, 4], "Cat Lai": [10, -12], "Penang": [-58, -4],
+    "Ningbo": [10, -6], "Nhava Sheva": [-86, -4], "Vancouver": [8, 6], "Los Angeles": [-64, 12],
+    "Prince Rupert": [-84, 4], "Montreal": [10, 4], "Toronto": [10, -10], "Houston": [-56, 10],
+    "Lisbon": [-44, 4], "Guadalajara": [-78, 8], "Gdansk": [10, 4], "Monterrey": [-66, 10]
+  };
+
   function Map(host, options) {
     options = options || {};
     var theme = options.theme || "dark";
     var pal = theme === "dark"
-      ? { ocean: "#100e0b", land: "#231e17", coast: "#3b3327", ink: "#e8e2d2", muted: "#9a9384", rule: "#3a342a" }
+      ? { ocean: "#100e0b", land: "#2c2419", coast: "#4b3f2c", ink: "#e8e2d2", muted: "#9a9384", rule: "#3a342a" }
       : { ocean: "#fcfbf7", land: "#ede9de", coast: "#d5cfc1", ink: "#2b2b26", muted: "#6e6a5e", rule: "#ded8ca" };
 
     var map = L.map(host, {
@@ -145,7 +152,13 @@ window.SSMap = (function () {
           if (port.label !== false) {
             L.marker([port.lat, shiftLng(port.lng)], {
               interactive: false,
-              icon: L.divIcon({ className: "ss-label" + (theme === "dark" ? " ss-label-dark" : ""), html: port.name, iconSize: [0, 0] })
+              icon: L.divIcon({
+                className: "ss-label" + (theme === "dark" ? " ss-label-dark" : ""),
+                html: '<span style="position:relative;display:inline-block;left:' +
+                      ((LABEL_OFFSET[port.name] || [8, -4])[0]) + 'px;top:' +
+                      ((LABEL_OFFSET[port.name] || [8, -4])[1]) + 'px">' + port.name + "</span>",
+                iconSize: [0, 0]
+              })
             }).addTo(portGroup);
           }
         });
@@ -188,7 +201,12 @@ window.SSMap = (function () {
           line.on("mouseover", function () { line.setStyle({ weight: weight + 2.4, opacity: 1 }); });
           line.on("mouseout", function () { line.setStyle({ weight: weight, opacity: fallback ? 0.55 : 0.95 }); });
           lane._line = line;
-          lane._bounds = bounds(path);
+          var boxPts = path.slice();
+          if (lane.rail) {
+            boxPts.push([lane.rail.from[0], shiftLng(lane.rail.from[1])]);
+            boxPts.push([lane.rail.to[0], shiftLng(lane.rail.to[1])]);
+          }
+          lane._bounds = bounds(boxPts);
           if (lane.ports && lane.ports.length >= 2) {
             lane.ports[0].lat = path[0][0]; lane.ports[0].lng = path[0][1];
             lane.ports[lane.ports.length - 1].lat = path[path.length - 1][0];
@@ -197,6 +215,7 @@ window.SSMap = (function () {
         });
 
       drawPorts(lanes);
+      map.invalidateSize();
       var live = lanes.filter(function (l) { return l.status !== "fallback" && l._bounds; });
       var use = live.length ? live : lanes.filter(function (l) { return l._bounds; });
       var all = [];
