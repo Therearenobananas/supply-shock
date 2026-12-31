@@ -127,6 +127,7 @@ window.SSMap = (function () {
 
     var routeGroup = L.layerGroup().addTo(map);
     var portGroup = L.layerGroup().addTo(map);
+    var threatGroup = L.layerGroup().addTo(map);
     var current = [];
 
     function bounds(points) {
@@ -226,6 +227,35 @@ window.SSMap = (function () {
       toggleLabels();
     }
 
+    var THREAT_COLORS = { High: "#c2483b", Elevated: "#e09b3d", Moderate: "#d6b25c", Low: "#8a8172" };
+
+    function setThreats(threats) {
+      threatGroup.clearLayers();
+      (threats || []).forEach(function (threat) {
+        var colour = THREAT_COLORS[threat.level] || "#8a8172";
+        var size = threat.level === "High" ? 16 : threat.level === "Elevated" ? 13 : 10;
+        var marker = L.marker([threat.lat, shiftLng(threat.lon)], {
+          pane: "routes",
+          icon: L.divIcon({
+            className: "ss-threat",
+            html: '<span class="ss-threat-dot" style="width:' + size + "px;height:" + size +
+                  "px;border-color:" + colour + ";background:" + (theme === "dark" ? "#100e0b" : "#fcfbf7") +
+                  '"><i style="background:' + colour + '"></i></span>',
+            iconSize: [size, size],
+            iconAnchor: [size / 2, size / 2]
+          })
+        }).addTo(threatGroup);
+        var popup = '<div class="pop-band" style="color:' + colour + '">' + threat.level + " threat</div>" +
+          '<div class="pop-title">' + threat.title + "</div>" +
+          '<p class="pop-note">' + threat.basis + "</p>" +
+          '<p class="pop-fix">' + threat.mitigation + "</p>" +
+          '<p class="pop-src">' + threat.source + ", " + threat.date +
+          ' &middot; <a href="' + threat.source_url + '" target="_blank" rel="noopener">source</a></p>';
+        marker.bindPopup(popup, { className: "ss-popup" + (theme === "dark" ? " ss-popup-dark" : ""), maxWidth: 300 });
+        marker.bindTooltip(threat.kind + " near " + threat.nearest_site, { className: "ss-tip" + (theme === "dark" ? " ss-tip-dark" : "") });
+      });
+    }
+
     function focus(laneId) {
       var lane = current.filter(function (l) { return l.id === laneId; })[0];
       if (!lane || !lane._bounds) return;
@@ -235,8 +265,8 @@ window.SSMap = (function () {
 
     map.on("zoomend", toggleLabels);
 
-    return { map: map, draw: draw, focus: focus, palette: pal };
+    return { map: map, draw: draw, focus: focus, setThreats: setThreats, palette: pal };
   }
 
-  return { create: Map, colors: COLORS, seaPath: seaPath };
+  return { create: Map, colors: COLORS, threatColors: { High: "#c2483b", Elevated: "#e09b3d", Moderate: "#d6b25c", Low: "#8a8172" }, seaPath: seaPath };
 })();

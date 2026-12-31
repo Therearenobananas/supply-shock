@@ -464,11 +464,88 @@
     routeMap.draw(lanes);
     laneLegend(lanes);
     laneList(lanes);
+    threatRows();
+    if (threatData && !threatsApplied) { routeMap.setThreats(threatData.threats || []); threatsApplied = true; }
     const lede = document.getElementById("riskmap-lede");
     if (analysis && scenario) {
       lede.textContent = "Under " + scenario.name.toLowerCase() + ", " + lanes.filter(function (l) { return l.band === "High" || l.band === "Elevated"; }).length +
         " of your lanes carry most of the damage. Tap a lane for what drives it and what the model says to do about it.";
     }
+  }
+
+
+  // ---------------------------------------------------------- live threats
+  //
+  // Read from threats.json, which the refresh job rewrites from GDACS and
+  // NASA FIRMS. Every record carries its source, its date and a link, so a
+  // marker on this map can always be checked against the original report.
+
+  let threatData = null;
+  let threatsApplied = false;
+
+  function threatRows() {
+    const holder = document.getElementById("lane-list");
+    const rows = holder.querySelectorAll(".lane-item.threat");
+    for (let i = 0; i < rows.length; i++) rows[i].remove();
+    if (!threatData || !threatData.threats) return;
+    const list = threatData.threats.slice(0, 6);
+    list.reverse().forEach(function (threat) {
+      const item = el("li", "lane-item threat");
+      item.tabIndex = 0;
+      const dot = el("span", "lane-dot");
+      dot.style.background = SSMap.threatColors[threat.level] || "#8a8172";
+      const body = el("div");
+      body.appendChild(el("div", "lane-name", threat.title));
+      body.appendChild(el("div", "lane-meta",
+        threat.level + " · " + threat.source + " · " + threat.date));
+      item.appendChild(dot);
+      item.appendChild(body);
+      const open = function () {
+        if (!routeMap) return;
+        routeMap.map.setView([threat.lat, threat.lon < -30 ? threat.lon + 360 : threat.lon], 4);
+      };
+      item.addEventListener("click", open);
+      item.addEventListener("keydown", function (event) { if (event.key === "Enter") open(); });
+      holder.insertBefore(item, holder.firstChild);
+    });
+  }
+
+  function renderThreats() {
+    if (!threatData) return;
+    const when = document.getElementById("live-when");
+    const count = document.getElementById("live-count");
+    const threats = threatData.threats || [];
+    const worst = threats.reduce(function (acc, t) {
+      const order = { High: 4, Elevated: 3, Moderate: 2, Low: 1 };
+      return (order[t.level] || 0) > (order[acc] || 0) ? t.level : acc;
+    }, "none");
+    const stamp = new Date(threatData.fetched_at);
+    when.textContent = stamp.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+    if (!threats.length) {
+      count.innerHTML = "<strong>Nothing within range of your lanes.</strong> Checked GDACS disaster alerts and NASA fire detections; the nearest event is outside the radius that matters.";
+    } else {
+      count.innerHTML = "<strong>" + threats.length + (threats.length === 1 ? " live event" : " live events") +
+        "</strong> within range of your lanes. Highest: <strong>" + worst + "</strong>. " +
+        "Modelled exposure for the run above is a separate number - the model says what a shock would cost, " +
+        "these are what is actually happening near the route this week.";
+    }
+    if (routeMap) { routeMap.setThreats(threats); threatsApplied = true; }
+    threatRows();
+  }
+
+  function loadThreats() {
+    if (!window.fetch) return;
+    fetch("threats.json", { cache: "no-store" })
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (payload) {
+        if (!payload) return;
+        threatData = payload;
+        renderThreats();
+      })
+      .catch(function () {
+        const count = document.getElementById("live-count");
+        if (count) count.textContent = "The live threat feed could not be loaded. The lane risk below is unaffected.";
+      });
   }
 
   // --------------------------------------------------------------- controls
@@ -480,5 +557,6 @@
 
   renderCompany();
   renderScenarios();
+  loadThreats();
   run(scenarios[0].id, 7, { scroll: false });
 })();

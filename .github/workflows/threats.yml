@@ -1,0 +1,38 @@
+name: Refresh live threat layer
+
+# Pulls GDACS disaster alerts and NASA fire detections, scores them against the
+# demo company's factories, ports and lanes, and commits docs/threats.json.
+# The page reads that file, so the map stays fast and nothing is fetched from a
+# third party while a visitor is looking at it.
+
+on:
+  schedule:
+    - cron: "17 5,17 * * *"   # twice a day, off the hour
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Refresh threats
+        env:
+          FIRMS_MAP_KEY: ${{ vars.FIRMS_MAP_KEY }}
+        run: python3 tools/refresh_threats.py --sites docs/sites.json --out docs/threats.json
+      - name: Commit if it changed
+        run: |
+          git config user.name "Joshua Budd"
+          git config user.email "joshua.d.budd@gmail.com"
+          git add docs/threats.json
+          if git diff --cached --quiet; then
+            echo "No change to the threat layer."
+          else
+            git commit -m "Refresh live threat layer"
+            git push
+          fi
