@@ -1,0 +1,87 @@
+{
+  "id": "tariff_regime_change",
+  "name": "Tariff regime change",
+  "description": "A tariff of 35-55% lands on Chinese-made goods in week 10 and stays for the rest of the year. Two of your four products come out of Jiangsu.",
+  "shocks": [
+    {
+      "id": "cn-tariff",
+      "kind": "tariff",
+      "name": "China tariff",
+      "description": "Duties of 35-55% on goods of Chinese origin, permanent from week 10.",
+      "target": {
+        "country": "CN"
+      },
+      "start_week": 10,
+      "duration_weeks": null,
+      "severity": [
+        0.35,
+        0.55
+      ],
+      "jitter_weeks": 2
+    }
+  ],
+  "responses": [
+    {
+      "id": "vietnam-second-source",
+      "kind": "dual_source",
+      "name": "Qualify a Vietnamese second source for mugs",
+      "description": "Send 45% of mug volume to Binh Duong Ceramics, keep the Jiangsu factory for the rest.",
+      "params": {
+        "product": "ceramic-mug-set",
+        "supplier": "vietnam-ceramics",
+        "lane": "haiphong-la",
+        "share": 0.45,
+        "activation_week": 8
+      },
+      "setup_cost": 22000,
+      "ongoing_cost_per_week": 0,
+      "assumptions": "Eight weeks to audit the factory and clear a first production run. Unit cost rises from $11.50 to $12.20 on the moved volume, freight from $1.85 to $2.15, and transit is one week longer."
+    },
+    {
+      "id": "mexico-nearshore-planter",
+      "kind": "dual_source",
+      "name": "Nearshore planters to Guadalajara",
+      "description": "Move 60% of planter volume to a Mexican factory two weeks door to door.",
+      "params": {
+        "product": "stoneware-planter",
+        "supplier": "guadalajara-ceramics",
+        "lane": "guadalajara-la",
+        "share": 0.6,
+        "activation_week": 10
+      },
+      "setup_cost": 18000,
+      "ongoing_cost_per_week": 0,
+      "assumptions": "Ten weeks to tool and approve. Unit cost falls to $10.20 and freight to $0.90, but capacity is 350 a week, below your 60% share in a peak week."
+    },
+    {
+      "id": "prebuy-mugs",
+      "kind": "prebuy",
+      "name": "Buy 8 weeks of mugs before the tariff",
+      "description": "Place one extra order of 6,000 mugs in week 7, at the pre-tariff price.",
+      "params": {
+        "product": "ceramic-mug-set",
+        "units": 6000,
+        "activation_week": 7
+      },
+      "setup_cost": 0,
+      "assumptions": "The factory has room for one extra run. The units land around week 12 and sit in the warehouse at your holding cost."
+    },
+    {
+      "id": "air-bridge-planters",
+      "kind": "air_freight",
+      "name": "Air-freight planters when cover runs thin",
+      "description": "Fly 30% of planter volume whenever stock falls below three weeks of cover.",
+      "params": {
+        "product": "stoneware-planter",
+        "share": 0.3,
+        "cost_multiplier": 7.0,
+        "lead_time_weeks": 1,
+        "max_units_per_week": 250,
+        "trigger_cover_weeks": 3.0,
+        "activation_week": 10
+      },
+      "setup_cost": 4000,
+      "assumptions": "Freight goes from $1.85 to about $13 a unit and transit drops from nine weeks to six. You only pay it when cover is thin."
+    }
+  ]
+}

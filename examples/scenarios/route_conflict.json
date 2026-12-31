@@ -1,0 +1,88 @@
+{
+  "id": "route_conflict",
+  "name": "Red Sea route cut",
+  "description": "Carriers abandon the Suez shortcut. Your India lane takes a four-week detour around the Cape and freight more than doubles for seven months from week 8.",
+  "shocks": [
+    {
+      "id": "suez-diversion",
+      "kind": "route_cut",
+      "name": "Suez diversion",
+      "description": "Cape of Good Hope routing adds four weeks and more than doubles freight on the India lane.",
+      "target": {
+        "lane": "nhava-la"
+      },
+      "start_week": 8,
+      "duration_weeks": 30,
+      "severity": [
+        0.7,
+        1.0
+      ],
+      "delay_weeks": 4,
+      "freight_increase": 1.2,
+      "jitter_weeks": 2
+    }
+  ],
+  "responses": [
+    {
+      "id": "reroute-throws-vancouver",
+      "kind": "reroute",
+      "name": "Move half the throws to the Pacific lane",
+      "description": "Split throw volume between the Suez lane and the Nhava Sheva to Vancouver route.",
+      "params": {
+        "product": "linen-throw",
+        "from_lane": "nhava-la",
+        "to_lane": "nhava-vancouver",
+        "share": 0.5,
+        "activation_week": 6
+      },
+      "setup_cost": 3500,
+      "assumptions": "Vancouver adds two weeks over the normal Suez route but skips the diversion entirely. The booking runs from week 6 to week 40.",
+      "deactivate_week": 40
+    },
+    {
+      "id": "portugal-second-source",
+      "kind": "dual_source",
+      "name": "Qualify a Portuguese linen mill",
+      "description": "Move 50% of throw volume to Porto, four weeks by sea to Los Angeles.",
+      "params": {
+        "product": "linen-throw",
+        "supplier": "portugal-textiles",
+        "lane": "lisbon-la",
+        "share": 0.5,
+        "activation_week": 8
+      },
+      "setup_cost": 16000,
+      "assumptions": "Unit cost rises from $24.80 to $27.50, but transit drops from twelve weeks to nine and the lane is not affected by the diversion."
+    },
+    {
+      "id": "buffer-throws",
+      "kind": "buffer_stock",
+      "name": "Build six extra weeks of throws",
+      "description": "Bring in 1,500 extra throws in week 6 and hold them through the diversion.",
+      "params": {
+        "product": "linen-throw",
+        "units": 1500,
+        "activation_week": 6
+      },
+      "setup_cost": 0,
+      "assumptions": "Holding cost is $0.095 a unit a week, about $7.40 a unit over a year."
+    },
+    {
+      "id": "air-bridge-throws",
+      "kind": "air_freight",
+      "name": "Air-freight throws when cover runs thin",
+      "description": "Fly 30% of throw volume whenever cover falls below three weeks.",
+      "params": {
+        "product": "linen-throw",
+        "share": 0.3,
+        "cost_multiplier": 5.0,
+        "lead_time_weeks": 1,
+        "max_units_per_week": 120,
+        "trigger_cover_weeks": 3.0,
+        "activation_week": 8
+      },
+      "setup_cost": 5000,
+      "assumptions": "Air freight is about $12 a unit against $2.45, so it is only worth it on the margin you would otherwise lose."
+    }
+  ]
+}

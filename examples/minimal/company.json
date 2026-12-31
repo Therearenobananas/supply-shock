@@ -1,0 +1,48 @@
+{
+  "name": "Cedar and Clay",
+  "description": "One product, one factory, one lane. The smallest useful company file.",
+  "currency": "USD",
+  "horizon_weeks": 26,
+  "service_target": 0.95,
+  "capital_cost_rate": 0.08,
+  "suppliers": {
+    "kiln": {
+      "name": "Kiln Works",
+      "country": "CN",
+      "unit_cost": 9.0,
+      "lead_time_weeks": 4,
+      "weekly_capacity": 300,
+      "on_time_rate": 0.92
+    }
+  },
+  "lanes": {
+    "sea": {
+      "name": "Shanghai to Los Angeles",
+      "mode": "ocean",
+      "origin_country": "CN",
+      "transit_weeks": 4,
+      "freight_per_unit": 1.6,
+      "weekly_capacity": 600,
+      "reliability": 0.9
+    }
+  },
+  "products": [
+    {
+      "id": "mug",
+      "name": "Stoneware Mug",
+      "unit_price": 26.0,
+      "unit_cost": 9.0,
+      "weekly_demand": 200,
+      "demand_cv": 0.2,
+      "supplier": "kiln",
+      "lane": "sea",
+      "inventory": {
+        "on_hand": 1800,
+        "reorder_point": 1600,
+        "order_quantity": 1200,
+        "holding_cost_per_unit_week": 0.035,
+        "stockout_penalty_per_unit": 17.0
+      }
+    }
+  ]
+}

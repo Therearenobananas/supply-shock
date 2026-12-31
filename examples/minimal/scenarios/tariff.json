@@ -1,0 +1,36 @@
+{
+  "id": "tariff",
+  "name": "Tariff on Chinese mugs",
+  "description": "A 40% duty lands on the only product you sell, from week 8, for the rest of the year.",
+  "shocks": [
+    {
+      "id": "duty",
+      "kind": "tariff",
+      "name": "China duty",
+      "description": "A 40% duty on goods of Chinese origin, permanent from week 8.",
+      "target": {
+        "country": "CN"
+      },
+      "start_week": 8,
+      "duration_weeks": null,
+      "severity": [
+        0.4,
+        0.4
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "id": "prebuy",
+      "kind": "prebuy",
+      "name": "Buy six extra weeks before the duty",
+      "description": "One extra order of 1,200 mugs in week 4, at the old price.",
+      "params": {
+        "product": "mug",
+        "units": 1200,
+        "activation_week": 4
+      },
+      "assumptions": "The factory has spare capacity and the warehouse has room."
+    }
+  ]
+}

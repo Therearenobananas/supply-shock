@@ -1,0 +1,85 @@
+{
+  "id": "supplier_failure",
+  "name": "Supplier goes down",
+  "description": "The Jiangsu ceramics factory loses its main kiln line: output drops to near zero for twelve weeks from week 14. That factory makes two of your four products.",
+  "shocks": [
+    {
+      "id": "jiangsu-outage",
+      "kind": "supplier_failure",
+      "name": "Kiln line failure",
+      "description": "An equipment failure takes out most of the plant for twelve weeks.",
+      "target": {
+        "supplier": "jiangsu-ceramics"
+      },
+      "start_week": 14,
+      "duration_weeks": 12,
+      "severity": [
+        0.85,
+        1.0
+      ],
+      "jitter_weeks": 2
+    }
+  ],
+  "responses": [
+    {
+      "id": "vietnam-second-source",
+      "kind": "dual_source",
+      "name": "Qualify a Vietnamese second source for mugs",
+      "description": "Move 50% of mug volume to Binh Duong Ceramics before the outage hits.",
+      "params": {
+        "product": "ceramic-mug-set",
+        "supplier": "vietnam-ceramics",
+        "lane": "haiphong-la",
+        "share": 0.5,
+        "activation_week": 12
+      },
+      "setup_cost": 22000,
+      "assumptions": "Twelve weeks is tight for a factory audit; the response assumes it started before the failure. Unit cost is $12.20 against $11.50."
+    },
+    {
+      "id": "mexico-nearshore-planter",
+      "kind": "dual_source",
+      "name": "Nearshore planters to Guadalajara",
+      "description": "Move 60% of planter volume to a Mexican factory two weeks door to door.",
+      "params": {
+        "product": "stoneware-planter",
+        "supplier": "guadalajara-ceramics",
+        "lane": "guadalajara-la",
+        "share": 0.6,
+        "activation_week": 12
+      },
+      "setup_cost": 18000,
+      "assumptions": "Nearshoring is the only option that adds capacity inside the outage window."
+    },
+    {
+      "id": "buffer-mugs",
+      "kind": "buffer_stock",
+      "name": "Build six extra weeks of mugs",
+      "description": "Bring in 4,500 extra mugs in week 10 and draw them down through the outage.",
+      "params": {
+        "product": "ceramic-mug-set",
+        "units": 4500,
+        "activation_week": 10
+      },
+      "setup_cost": 0,
+      "assumptions": "Warehouse has room; holding cost is $0.045 a unit a week."
+    },
+    {
+      "id": "air-bridge-planters",
+      "kind": "air_freight",
+      "name": "Air-freight planters through the outage",
+      "description": "Fly 30% of planter volume whenever cover falls below three weeks.",
+      "params": {
+        "product": "stoneware-planter",
+        "share": 0.3,
+        "cost_multiplier": 7.0,
+        "lead_time_weeks": 1,
+        "max_units_per_week": 250,
+        "trigger_cover_weeks": 3.0,
+        "activation_week": 14
+      },
+      "setup_cost": 4000,
+      "assumptions": "Only helps if the factory can still produce for export while the line is down."
+    }
+  ]
+}

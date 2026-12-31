@@ -1,0 +1,113 @@
+{
+  "id": "port_closure",
+  "name": "West Coast port closure",
+  "description": "Los Angeles and Long Beach shut down for six weeks in the middle of the year. Every ocean lane you use lands there, and the queue adds three weeks when it reopens.",
+  "shocks": [
+    {
+      "id": "la-port-closure",
+      "kind": "port_closure",
+      "name": "LA/Long Beach closure",
+      "description": "Both San Pedro Bay terminals stop working for six weeks; berth queues add three weeks afterwards.",
+      "target": {
+        "lanes": [
+          "ningbo-la",
+          "yantian-la",
+          "haiphong-la",
+          "nhava-la",
+          "lisbon-la"
+        ]
+      },
+      "start_week": 22,
+      "duration_weeks": 6,
+      "severity": [
+        1.0,
+        1.0
+      ],
+      "delay_weeks": 3,
+      "jitter_weeks": 1
+    }
+  ],
+  "responses": [
+    {
+      "id": "reroute-mugs-vancouver",
+      "kind": "reroute",
+      "name": "Send half the mugs through Vancouver",
+      "description": "Book 50% of mug volume on the Vancouver rail lane while the ports are shut.",
+      "params": {
+        "product": "ceramic-mug-set",
+        "from_lane": "ningbo-la",
+        "to_lane": "ningbo-vancouver",
+        "share": 0.5,
+        "activation_week": 20
+      },
+      "setup_cost": 4000,
+      "assumptions": "Rail capacity is 800 units a week and freight is $2.90 a unit instead of $1.85, with two extra weeks of transit. The booking runs from week 20 to week 32, then reverts to the LA lane.",
+      "deactivate_week": 32,
+      "activation_week": 20
+    },
+    {
+      "id": "reroute-boards-vancouver",
+      "kind": "reroute",
+      "name": "Send 60% of boards through Vancouver",
+      "description": "Move most cutting-board volume to the Haiphong to Vancouver rail lane.",
+      "params": {
+        "product": "bamboo-cutting-board",
+        "from_lane": "haiphong-la",
+        "to_lane": "haiphong-vancouver",
+        "share": 0.6,
+        "activation_week": 20
+      },
+      "setup_cost": 3500,
+      "assumptions": "Freight rises from $2.15 to $3.05 a unit and transit from nine weeks to eleven. The booking runs from week 20 to week 32, then reverts to the LA lane.",
+      "deactivate_week": 32,
+      "activation_week": 20
+    },
+    {
+      "id": "reroute-throws-vancouver",
+      "kind": "reroute",
+      "name": "Reroute the India throws",
+      "description": "Send half the throw volume through Vancouver instead of waiting for LA.",
+      "params": {
+        "product": "linen-throw",
+        "from_lane": "nhava-la",
+        "to_lane": "nhava-vancouver",
+        "share": 0.5,
+        "activation_week": 20
+      },
+      "setup_cost": 3000,
+      "assumptions": "The Vancouver lane is slow (14 weeks door to door) and only takes 400 units a week. The booking runs from week 20 to week 32, then reverts to the LA lane.",
+      "deactivate_week": 32,
+      "activation_week": 20
+    },
+    {
+      "id": "buffer-mugs",
+      "kind": "buffer_stock",
+      "name": "Build four extra weeks of mugs",
+      "description": "Bring in 3,000 extra mugs in week 18 and hold them through the closure.",
+      "params": {
+        "product": "ceramic-mug-set",
+        "units": 3000,
+        "activation_week": 18
+      },
+      "setup_cost": 0,
+      "assumptions": "Assumes the factory can add one run and the units are in the warehouse by week 18."
+    },
+    {
+      "id": "air-bridge-mugs",
+      "kind": "air_freight",
+      "name": "Air-freight mugs during the closure",
+      "description": "Fly 25% of mug volume whenever cover falls below three weeks.",
+      "params": {
+        "product": "ceramic-mug-set",
+        "share": 0.25,
+        "cost_multiplier": 7.0,
+        "lead_time_weeks": 1,
+        "max_units_per_week": 300,
+        "trigger_cover_weeks": 3.0,
+        "activation_week": 20
+      },
+      "setup_cost": 4000,
+      "assumptions": "Air freight is about $13 a unit against $1.85 by sea, and lands in six weeks instead of nine."
+    }
+  ]
+}

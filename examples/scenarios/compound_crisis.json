@@ -1,0 +1,107 @@
+{
+  "id": "compound_crisis",
+  "name": "Tariff plus port strike",
+  "description": "The tariff lands in week 10 and a West Coast port strike hits in week 20, while the higher duty is still in force. This is the year that actually hurts.",
+  "shocks": [
+    {
+      "id": "cn-tariff",
+      "kind": "tariff",
+      "name": "China tariff",
+      "description": "Duties of 35-50% on Chinese goods from week 10, permanent.",
+      "target": {
+        "country": "CN"
+      },
+      "start_week": 10,
+      "duration_weeks": null,
+      "severity": [
+        0.35,
+        0.5
+      ],
+      "jitter_weeks": 2
+    },
+    {
+      "id": "la-port-closure",
+      "kind": "port_closure",
+      "name": "LA/Long Beach strike",
+      "description": "Dockworkers strike for five weeks; three-week queue afterwards.",
+      "target": {
+        "lanes": [
+          "ningbo-la",
+          "yantian-la",
+          "haiphong-la",
+          "nhava-la",
+          "lisbon-la"
+        ]
+      },
+      "start_week": 20,
+      "duration_weeks": 5,
+      "severity": [
+        1.0,
+        1.0
+      ],
+      "delay_weeks": 3,
+      "jitter_weeks": 1
+    }
+  ],
+  "responses": [
+    {
+      "id": "vietnam-second-source",
+      "kind": "dual_source",
+      "name": "Qualify a Vietnamese second source for mugs",
+      "description": "Send 45% of mug volume to Binh Duong Ceramics from week 8.",
+      "params": {
+        "product": "ceramic-mug-set",
+        "supplier": "vietnam-ceramics",
+        "lane": "haiphong-la",
+        "share": 0.45,
+        "activation_week": 8
+      },
+      "setup_cost": 22000,
+      "assumptions": "Escapes the tariff on the moved volume and keeps a lane that is not at LA during the strike."
+    },
+    {
+      "id": "mexico-nearshore-planter",
+      "kind": "dual_source",
+      "name": "Nearshore planters to Guadalajara",
+      "description": "Move 60% of planter volume to Mexico, two weeks door to door.",
+      "params": {
+        "product": "stoneware-planter",
+        "supplier": "guadalajara-ceramics",
+        "lane": "guadalajara-la",
+        "share": 0.6,
+        "activation_week": 10
+      },
+      "setup_cost": 18000,
+      "assumptions": "No tariff, no ocean, no port. Capacity is the limit."
+    },
+    {
+      "id": "reroute-mugs-vancouver",
+      "kind": "reroute",
+      "name": "Send half the mugs through Vancouver",
+      "description": "Book 50% of mug volume on the Vancouver rail lane during the strike.",
+      "params": {
+        "product": "ceramic-mug-set",
+        "from_lane": "ningbo-la",
+        "to_lane": "ningbo-vancouver",
+        "share": 0.5,
+        "activation_week": 18
+      },
+      "setup_cost": 4000,
+      "assumptions": "Still pays the tariff; this one only answers the port.",
+      "deactivate_week": 32
+    },
+    {
+      "id": "buffer-mugs",
+      "kind": "buffer_stock",
+      "name": "Build four extra weeks of mugs",
+      "description": "Bring in 3,000 extra mugs in week 16.",
+      "params": {
+        "product": "ceramic-mug-set",
+        "units": 3000,
+        "activation_week": 16
+      },
+      "setup_cost": 0,
+      "assumptions": "Bought after the tariff is in force, so the units cost the tariffed price."
+    }
+  ]
+}
