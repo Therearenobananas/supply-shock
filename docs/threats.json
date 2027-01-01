@@ -1,6 +1,6 @@
 {
  "company": "Northwind Home Goods",
- "fetched_at": "2027-01-01T19:17:58+00:00",
+ "fetched_at": "2027-01-01T22:46:29+00:00",
  "sources": [
   {
    "name": "GDACS",
@@ -24,7 +24,7 @@
   "fire": 150
  },
  "by_category": {
-  "environmental": 8,
+  "environmental": 7,
   "political": 2,
   "economic": 6
  },
@@ -32,7 +32,7 @@
  "problems": [],
  "threats": [
   {
-   "id": "news-556264721744",
+   "id": "news-851318565668",
    "source": "Finance",
    "source_url": "https://finance.yahoo.com/markets/stocks/articles/3-shipping-stocks-direct-exposure-090749088.html",
    "date": "2026-12-30",
@@ -55,7 +55,7 @@
    "mitigation": "A tariff change moves the landed cost on this lane. Rerun the model with the new rate before the next purchase order, and check whether the origin can be shifted."
   },
   {
-   "id": "news-896618167774",
+   "id": "news-289859092820",
    "source": "Tradewindsnews",
    "source_url": "https://www.tradewindsnews.com/containers/container-rates-climb-on-renewed-trade-uncertainty-after-us-china-tariff-truce/2-1-2094427",
    "date": "2026-12-30",
@@ -78,30 +78,7 @@
    "mitigation": "Rates on this lane are moving. Lock the rate for the shipments you know about and price the rest at the higher number, so the margin is not a surprise."
   },
   {
-   "id": "news-552314368552",
-   "source": "Island",
-   "source_url": "https://island.lk/htota-port-responds-to-misleading-tariff-comparison-in-intl-report/",
-   "date": "2026-12-30",
-   "updated": "2026-12-30",
-   "kind": "tariff change",
-   "category": "economic",
-   "title": "H\u2019tota port responds to misleading tariff comparison in int\u2019l report",
-   "place": "Sri Lanka",
-   "lat": 7.8,
-   "lon": 80.7,
-   "nearest_site": "Nhava Sheva",
-   "distance_km": 1496,
-   "lane": "nhava-la",
-   "lane_name": "nhava-la",
-   "lane_km": 34,
-   "alert": "reported",
-   "score": 57.0,
-   "level": "High",
-   "basis": "Reported by Island on 2026-12-30: a tariff change story naming Sri Lanka, 1496 km from the Nhava Sheva site and 34 km from the nhava-la lane. This is a news report, not an official alert.",
-   "mitigation": "A tariff change moves the landed cost on this lane. Rerun the model with the new rate before the next purchase order, and check whether the origin can be shifted."
-  },
-  {
-   "id": "news-579252536468",
+   "id": "news-746593659557",
    "source": "Freightwaves",
    "source_url": "https://www.freightwaves.com/news/asia-us-west-coast-container-rates-climb-for-second-week-on-pre-lunar-new-year-demand-tariff-fears",
    "date": "2026-12-29",
@@ -124,7 +101,30 @@
    "mitigation": "Rates on this lane are moving. Lock the rate for the shipments you know about and price the rest at the higher number, so the margin is not a surprise."
   },
   {
-   "id": "news-491138124480",
+   "id": "news-975063469288",
+   "source": "Popularresistance",
+   "source_url": "https://popularresistance.org/how-european-dockworkers-built-an-international-network-against-war/",
+   "date": "2026-12-30",
+   "updated": "2026-12-30",
+   "kind": "port or dock strike",
+   "category": "political",
+   "title": "How European Dockworkers Built An International Network Against War",
+   "place": "Israel",
+   "lat": 31.5,
+   "lon": 35.0,
+   "nearest_site": "Jaipur Textile Mills",
+   "distance_km": 3969,
+   "lane": "nhava-vancouver",
+   "lane_name": "nhava-vancouver",
+   "lane_km": 242,
+   "alert": "reported",
+   "score": 52.0,
+   "level": "Elevated",
+   "basis": "Reported by Popularresistance on 2026-12-30: a port or dock strike story naming Israel, 3969 km from the Jaipur Textile Mills site and 242 km from the nhava-vancouver lane. This is a news report, not an official alert.",
+   "mitigation": "A strike is a queue: berths stop, then the backlog takes weeks to clear. Book the alternate port before the deadline and hold two extra weeks on this lane."
+  },
+  {
+   "id": "news-878009626367",
    "source": "Msn",
    "source_url": "https://www.msn.com/en-us/money/general/los-angeles-container-port-set-to-break-volume-record-after-us-china-trade-truce/ar-AA2jTuin",
    "date": "2026-12-18",
@@ -147,7 +147,7 @@
    "mitigation": "A tariff change moves the landed cost on this lane. Rerun the model with the new rate before the next purchase order, and check whether the origin can be shifted."
   },
   {
-   "id": "news-45705729562",
+   "id": "news-252349413734",
    "source": "Idnfinancials",
    "source_url": "https://www.idnfinancials.com/news/73484/la-port-sees-record-cargo-surge-ahead-of-2027-tariffs",
    "date": "2026-12-20",
@@ -170,7 +170,7 @@
    "mitigation": "A tariff change moves the landed cost on this lane. Rerun the model with the new rate before the next purchase order, and check whether the origin can be shifted."
   },
   {
-   "id": "news-608388904472",
+   "id": "news-148856921032",
    "source": "Maritime-Executive",
    "source_url": "https://maritime-executive.com/article/suez-canal-to-increase-transit-surcharges-in-2027-as-ship-volumes-rise",
    "date": "2026-12-31",
@@ -193,27 +193,27 @@
    "mitigation": "A restriction at a chokepoint adds transit days or forces the long way round. Price the Cape or the alternate canal routing now, and hold a week of cover on this lane."
   },
   {
-   "id": "news-781719339182",
-   "source": "Riotimesonline",
-   "source_url": "https://www.riotimesonline.com/egypt-suez-canal-toll-surcharges-rise-march-2027/",
-   "date": "2026-12-26",
-   "updated": "2026-12-26",
-   "kind": "canal or strait restriction",
-   "category": "political",
-   "title": "Suez Canal Lifts Toll Surcharges From March",
-   "place": "Suez Canal",
-   "lat": 30.5,
-   "lon": 32.3,
-   "nearest_site": "Porto Linen Co.",
-   "distance_km": 3834,
+   "id": "news-473727978400",
+   "source": "Aninews",
+   "source_url": "https://www.aninews.in/topic/container-freight-rates/",
+   "date": "2026-12-30",
+   "updated": "2026-12-30",
+   "kind": "freight rate spike",
+   "category": "economic",
+   "title": "Container Freight Rates",
+   "place": "India",
+   "lat": 20.0,
+   "lon": 78.0,
+   "nearest_site": "Nhava Sheva",
+   "distance_km": 542,
    "lane": "nhava-vancouver",
    "lane_name": "nhava-vancouver",
-   "lane_km": 362,
+   "lane_km": 384,
    "alert": "reported",
-   "score": 38.2,
+   "score": 36.5,
    "level": "Elevated",
-   "basis": "Reported by Riotimesonline on 2026-12-26: a canal or strait restriction story naming Suez Canal, 3834 km from the Porto Linen Co. site and 362 km from the nhava-vancouver lane. This is a news report, not an official alert.",
-   "mitigation": "A restriction at a chokepoint adds transit days or forces the long way round. Price the Cape or the alternate canal routing now, and hold a week of cover on this lane."
+   "basis": "Reported by Aninews on 2026-12-30: a freight rate spike story naming India, 542 km from the Nhava Sheva site and 384 km from the nhava-vancouver lane. This is a news report, not an official alert.",
+   "mitigation": "Rates on this lane are moving. Lock the rate for the shipments you know about and price the rest at the higher number, so the margin is not a surprise."
   },
   {
    "id": "gdacs-1585307-1755484",
@@ -345,28 +345,6 @@
    "level": "Low",
    "basis": "Green alert earthquake from GDACS, 498 km from Guadalajara Ceramica and 302 km from the lisbon-la lane.",
    "mitigation": "Check the factory's structural and power status directly. Even without damage, inland transport in the region slows for a week or more.",
-   "category": "environmental"
-  },
-  {
-   "id": "gdacs-1027575-13",
-   "source": "GDACS",
-   "source_url": "https://www.gdacs.org/report.aspx?eventid=1027575&episodeid=13&eventtype=DR",
-   "date": "2026-06-21",
-   "updated": "2026-12-30",
-   "kind": "drought",
-   "title": "Central-Southern India-2026",
-   "place": "India",
-   "lat": 17.536,
-   "lon": 76.836,
-   "distance_km": 439,
-   "nearest_site": "Nhava Sheva",
-   "lane": "nhava-vancouver",
-   "lane_km": 90,
-   "alert": "Green",
-   "score": 10.7,
-   "level": "Low",
-   "basis": "Green alert drought from GDACS, 439 km from Nhava Sheva and 90 km from the nhava-vancouver lane.",
-   "mitigation": "Drought rarely stops a shipment but it does raise power costs and water-intensive input prices. Worth a line in the quarterly review, not an action today.",
    "category": "environmental"
   },
   {
