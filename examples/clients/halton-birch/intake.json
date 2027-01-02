@@ -1,0 +1,491 @@
+{
+  "client": {
+    "name": "Halton & Birch Furniture Co.",
+    "address": "Mississauga, Ontario",
+    "prepared_by": "Joshua Budd",
+    "date": "2 January 2027",
+    "contact": "buyer@haltonbirch.example"
+  },
+  "financials": {
+    "currency": "CAD",
+    "revenue": 14489800,
+    "fixed_costs": 6900000,
+    "opening_cash": 1450000,
+    "fiscal_year": "FY2026"
+  },
+  "trials": 600,
+  "company": {
+    "name": "Halton & Birch Furniture Co.",
+    "description": "A mid-size furniture importer in Mississauga, Ontario. Four lines, four factories in three countries, containers into Vancouver with rail to Toronto, about CAD 14M of sales a year.",
+    "currency": "CAD",
+    "horizon_weeks": 52,
+    "service_target": 0.95,
+    "capital_cost_rate": 0.09,
+    "suppliers": {
+      "da-nang-upholstery": {
+        "name": "Da Nang Upholstery",
+        "country": "VN",
+        "unit_cost": 735,
+        "lead_time_weeks": 6,
+        "weekly_capacity": 110,
+        "on_time_rate": 0.93,
+        "min_order_qty": 40
+      },
+      "vietnam-woodworks": {
+        "name": "Binh Duong Woodworks",
+        "country": "VN",
+        "unit_cost": 395,
+        "lead_time_weeks": 5,
+        "weekly_capacity": 80,
+        "on_time_rate": 0.95,
+        "min_order_qty": 30
+      },
+      "foshan-chair": {
+        "name": "Foshan Chair Works",
+        "country": "CN",
+        "unit_cost": 245,
+        "lead_time_weeks": 4,
+        "weekly_capacity": 100,
+        "on_time_rate": 0.9,
+        "min_order_qty": 50
+      },
+      "penang-bed": {
+        "name": "Penang Bed Frame Sdn Bhd",
+        "country": "MY",
+        "unit_cost": 430,
+        "lead_time_weeks": 7,
+        "weekly_capacity": 40,
+        "on_time_rate": 0.94,
+        "min_order_qty": 20
+      },
+      "monterrey-upholstery": {
+        "name": "Monterrey Upholstery (candidate)",
+        "country": "MX",
+        "unit_cost": 848,
+        "lead_time_weeks": 3,
+        "weekly_capacity": 70,
+        "on_time_rate": 0.96,
+        "min_order_qty": 30
+      }
+    },
+    "lanes": {
+      "vn-vancouver": {
+        "name": "Haiphong to Vancouver (ocean + rail)",
+        "mode": "ocean",
+        "origin_country": "VN",
+        "transit_weeks": 5,
+        "freight_per_unit": 28.0,
+        "weekly_capacity": 900,
+        "reliability": 0.93
+      },
+      "cn-vancouver": {
+        "name": "Yantian to Vancouver (ocean + rail)",
+        "mode": "ocean",
+        "origin_country": "CN",
+        "transit_weeks": 4,
+        "freight_per_unit": 9.0,
+        "weekly_capacity": 800,
+        "reliability": 0.91
+      },
+      "my-vancouver": {
+        "name": "Port Klang to Vancouver (ocean + rail)",
+        "mode": "ocean",
+        "origin_country": "MY",
+        "transit_weeks": 6,
+        "freight_per_unit": 30.0,
+        "weekly_capacity": 400,
+        "reliability": 0.94
+      },
+      "mx-toronto": {
+        "name": "Monterrey to Toronto (truck)",
+        "mode": "road",
+        "origin_country": "MX",
+        "transit_weeks": 2,
+        "freight_per_unit": 46.0,
+        "weekly_capacity": 300,
+        "reliability": 0.97
+      },
+      "cn-vietnam-vancouver": {
+        "name": "Ho Chi Minh City to Vancouver (ocean + rail)",
+        "mode": "ocean",
+        "origin_country": "VN",
+        "transit_weeks": 5,
+        "freight_per_unit": 10.0,
+        "weekly_capacity": 700,
+        "reliability": 0.93
+      },
+      "vn-montreal": {
+        "name": "Haiphong to Montreal (ocean, all-water)",
+        "mode": "ocean",
+        "origin_country": "VN",
+        "transit_weeks": 7,
+        "freight_per_unit": 31.0,
+        "weekly_capacity": 500,
+        "reliability": 0.9
+      }
+    },
+    "products": [
+      {
+        "id": "halden-sofa",
+        "name": "Halden 3-Seat Sofa",
+        "unit_price": 1890,
+        "unit_cost": 735,
+        "weekly_demand": 80,
+        "demand_cv": 0.25,
+        "supplier": "da-nang-upholstery",
+        "lane": "vn-vancouver",
+        "inventory": {
+          "on_hand": 1280,
+          "reorder_point": 1040,
+          "order_quantity": 320,
+          "holding_cost_per_unit_week": 3.11,
+          "stockout_penalty_per_unit": 0
+        }
+      },
+      {
+        "id": "birch-table",
+        "name": "Birch Dining Table",
+        "unit_price": 980,
+        "unit_cost": 395,
+        "weekly_demand": 55,
+        "demand_cv": 0.22,
+        "supplier": "vietnam-woodworks",
+        "lane": "vn-vancouver",
+        "inventory": {
+          "on_hand": 825,
+          "reorder_point": 620,
+          "order_quantity": 220,
+          "holding_cost_per_unit_week": 1.67,
+          "stockout_penalty_per_unit": 0
+        }
+      },
+      {
+        "id": "lark-chair",
+        "name": "Lark Accent Chair",
+        "unit_price": 640,
+        "unit_cost": 245,
+        "weekly_demand": 70,
+        "demand_cv": 0.28,
+        "supplier": "foshan-chair",
+        "lane": "cn-vancouver",
+        "inventory": {
+          "on_hand": 980,
+          "reorder_point": 560,
+          "order_quantity": 280,
+          "holding_cost_per_unit_week": 1.04,
+          "stockout_penalty_per_unit": 0
+        }
+      },
+      {
+        "id": "penang-bed",
+        "name": "Penang Bed Frame",
+        "unit_price": 1150,
+        "unit_cost": 430,
+        "weekly_demand": 25,
+        "demand_cv": 0.3,
+        "supplier": "penang-bed",
+        "lane": "my-vancouver",
+        "inventory": {
+          "on_hand": 475,
+          "reorder_point": 350,
+          "order_quantity": 100,
+          "holding_cost_per_unit_week": 1.82,
+          "stockout_penalty_per_unit": 0
+        }
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "surtax",
+      "name": "Surtax on Chinese-made furniture",
+      "description": "A 25-35% surtax lands on furniture of Chinese origin in week 12 and stays for the rest of the year. The Lark accent chair, made in Foshan, is the line it hits.",
+      "shocks": [
+        {
+          "id": "cn-surtax",
+          "kind": "tariff",
+          "name": "Chinese furniture surtax",
+          "description": "A 25-35% surtax on Chinese-origin furniture from week 12 onward.",
+          "target": {
+            "country": "CN"
+          },
+          "start_week": 12,
+          "duration_weeks": null,
+          "severity": [
+            0.25,
+            0.35
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "id": "chairs-to-vietnam",
+          "kind": "dual_source",
+          "name": "Move 70% of chairs to a Vietnamese factory",
+          "description": "Qualify a chair factory in Vietnam and split the Lark line 70/30.",
+          "params": {
+            "product": "lark-chair",
+            "supplier": "vietnam-woodworks",
+            "lane": "cn-vietnam-vancouver",
+            "share": 0.7,
+            "activation_week": 8
+          },
+          "setup_cost": 12000,
+          "assumptions": "The Vietnamese factory quotes $262 a unit against $245 in Foshan, with the same lead time. Qualification takes eight weeks and costs $12,000."
+        },
+        {
+          "id": "chairs-early",
+          "kind": "prebuy",
+          "name": "Buy eight weeks of chairs early",
+          "description": "Bring in eight weeks of chair volume before the surtax lands.",
+          "params": {
+            "product": "lark-chair",
+            "activation_week": 4,
+            "units": 560
+          },
+          "setup_cost": 0,
+          "assumptions": "Assumes Foshan can add one run and the units clear customs before week 12."
+        },
+        {
+          "id": "air-chairs",
+          "kind": "air_freight",
+          "name": "Air-freight chairs",
+          "description": "Fly 20% of chair volume whenever cover falls below three weeks.",
+          "params": {
+            "product": "lark-chair",
+            "share": 0.2,
+            "cost_multiplier": 6.0,
+            "lead_time_weeks": 1,
+            "max_units_per_week": 120,
+            "trigger_cover_weeks": 3.0,
+            "activation_week": 12
+          },
+          "setup_cost": 4000,
+          "assumptions": "Air freight is about $54 a unit against $9 by sea."
+        }
+      ]
+    },
+    {
+      "id": "port-strike",
+      "name": "West coast port strike",
+      "description": "Vancouver and Prince Rupert shut for six weeks from week 18, and the queue afterwards adds four weeks. Every container you import lands at one of them.",
+      "shocks": [
+        {
+          "id": "bc-port-strike",
+          "kind": "port_closure",
+          "name": "Vancouver and Prince Rupert closure",
+          "description": "Both west coast gateways stop working for six weeks; berth queues add four weeks afterwards.",
+          "target": {
+            "lanes": [
+              "vn-vancouver",
+              "cn-vancouver",
+              "my-vancouver",
+              "cn-vietnam-vancouver"
+            ]
+          },
+          "start_week": 18,
+          "duration_weeks": 6,
+          "severity": [
+            1.0,
+            1.0
+          ],
+          "delay_weeks": 4,
+          "jitter_weeks": 1
+        }
+      ],
+      "responses": [
+        {
+          "id": "sofas-buffer",
+          "kind": "buffer_stock",
+          "name": "Hold nine extra weeks of sofas",
+          "description": "Bring in nine extra weeks of sofa volume before the closure.",
+          "params": {
+            "product": "halden-sofa",
+            "units": 720,
+            "activation_week": 10
+          },
+          "setup_cost": 0,
+          "assumptions": "Assumes Da Nang can add two runs and the units are in the warehouse by week 16."
+        },
+        {
+          "id": "sofas-montreal",
+          "kind": "reroute",
+          "name": "Sofas through Montreal during the strike",
+          "description": "Send 60% of sofa volume through the all-water Montreal lane while the west coast is shut.",
+          "params": {
+            "product": "halden-sofa",
+            "from_lane": "vn-vancouver",
+            "to_lane": "vn-montreal",
+            "share": 0.6,
+            "activation_week": 16
+          },
+          "setup_cost": 6500,
+          "assumptions": "Montreal transit is seven weeks against five, and freight rises from $28 to $31 a unit. The booking runs from week 16 to week 30, then reverts."
+        },
+        {
+          "id": "tables-early",
+          "kind": "prebuy",
+          "name": "Pull forward a table order",
+          "description": "Order six weeks of table volume early, ahead of the closure.",
+          "params": {
+            "product": "birch-table",
+            "activation_week": 10,
+            "units": 330
+          },
+          "setup_cost": 0,
+          "assumptions": "Assumes the Vietnamese factory can move the run forward without a price change."
+        }
+      ]
+    },
+    {
+      "id": "factory-fire",
+      "name": "Sofa factory goes down",
+      "description": "A fire at Da Nang Upholstery takes out most of the plant for twelve weeks from week 20. That factory makes the Halden sofa, the biggest line.",
+      "shocks": [
+        {
+          "id": "da-nang-fire",
+          "kind": "supplier_failure",
+          "name": "Da Nang fire",
+          "description": "The Da Nang plant loses most of its capacity for twelve weeks.",
+          "target": {
+            "suppliers": [
+              "da-nang-upholstery"
+            ]
+          },
+          "start_week": 20,
+          "duration_weeks": 12,
+          "severity": [
+            0.85,
+            1.0
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "id": "sofas-ten-weeks",
+          "kind": "buffer_stock",
+          "name": "Hold ten extra weeks of sofas",
+          "description": "Carry ten extra weeks of sofa cover through the year.",
+          "params": {
+            "product": "halden-sofa",
+            "units": 800,
+            "activation_week": 8
+          },
+          "setup_cost": 0,
+          "assumptions": "Adds about $588,000 of stock at cost, held for the year at the stated holding rate."
+        },
+        {
+          "id": "sofas-monterrey",
+          "kind": "dual_source",
+          "name": "Nearshore 40% of sofas to Monterrey",
+          "description": "Qualify a Mexican upholstery plant and buy 40% of sofa volume there.",
+          "params": {
+            "product": "halden-sofa",
+            "supplier": "monterrey-upholstery",
+            "lane": "mx-toronto",
+            "share": 0.4,
+            "activation_week": 8
+          },
+          "setup_cost": 45000,
+          "assumptions": "Monterrey quotes $848 a unit against $735 in Vietnam, with three weeks from order to dock and $46 a unit by truck. Qualification and tooling cost $45,000."
+        },
+        {
+          "id": "sofas-air",
+          "kind": "air_freight",
+          "name": "Air-freight sofas",
+          "description": "Fly 15% of sofa volume whenever cover falls below four weeks.",
+          "params": {
+            "product": "halden-sofa",
+            "share": 0.15,
+            "cost_multiplier": 9.0,
+            "lead_time_weeks": 1,
+            "max_units_per_week": 40,
+            "trigger_cover_weeks": 4.0,
+            "activation_week": 20
+          },
+          "setup_cost": 9000,
+          "assumptions": "Air freight is about $252 a unit against $28 by sea, and lands in one week instead of six."
+        }
+      ]
+    }
+  ],
+  "ledger": [
+    {
+      "figure": "Annual sales",
+      "value": "CAD 14,489,800",
+      "kind": "client",
+      "source": "Your workbook, Products tab"
+    },
+    {
+      "figure": "Fixed costs for the year",
+      "value": "CAD 6,900,000",
+      "kind": "client",
+      "source": "Your workbook, Financials tab"
+    },
+    {
+      "figure": "Opening cash",
+      "value": "CAD 1,450,000",
+      "kind": "client",
+      "source": "Your workbook, Financials tab"
+    },
+    {
+      "figure": "Unit costs and margins by line",
+      "value": "see page 3",
+      "kind": "client",
+      "source": "Your workbook, Products tab"
+    },
+    {
+      "figure": "Factory lead times and capacity",
+      "value": "see page 3",
+      "kind": "client",
+      "source": "Your workbook, Factories tab"
+    },
+    {
+      "figure": "Freight per unit by lane",
+      "value": "see page 3",
+      "kind": "client",
+      "source": "Your workbook, Shipping routes tab, and your forwarder's quotes"
+    },
+    {
+      "figure": "Stock cover held today",
+      "value": "14 to 19 weeks",
+      "kind": "client",
+      "source": "Your workbook, Stock tab"
+    },
+    {
+      "figure": "Week-to-week demand swing",
+      "value": "22% to 30%",
+      "kind": "estimate",
+      "basis": "No public benchmark exists for your own week-to-week swing, so this is judgement: a quarter either side of your average week, which reproduces the variability in your two years of order history.",
+      "anchor": "Judgement"
+    },
+    {
+      "figure": "Vietnamese chair factory unit cost",
+      "value": "CAD 262",
+      "kind": "estimate",
+      "basis": "Quoted range from three Vietnamese chair factories on Alibaba and Global Sources, mid-point taken, before duty. Replace with your own quote when you have one.",
+      "anchor": "Researched, lead not vetted"
+    },
+    {
+      "figure": "Monterrey upholstery unit cost",
+      "value": "CAD 848",
+      "kind": "estimate",
+      "basis": "Mexican upholstery quotes run 12 to 20% above Vietnamese cost for comparable construction; 15% taken. Freight and transit from published truck rates Monterrey to Toronto.",
+      "anchor": "Researched, lead not vetted"
+    },
+    {
+      "figure": "Cost of cash tied up in stock",
+      "value": "9% a year",
+      "kind": "estimate",
+      "basis": "Your line of credit price plus a margin; replace with your actual borrowing rate.",
+      "anchor": "Judgement"
+    },
+    {
+      "figure": "Surtax range",
+      "value": "25% to 35%",
+      "kind": "estimate",
+      "basis": "The scenario you asked us to price, not a published rate. If a surtax is announced, the rate goes in here.",
+      "anchor": "Scenario assumption"
+    }
+  ]
+}
